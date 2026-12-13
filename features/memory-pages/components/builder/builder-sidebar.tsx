@@ -61,7 +61,7 @@ export function BuilderSidebar({
             <AlbumDetails />
           </Section>
           <Section title="Cover">
-            <CoverSettings canUpload={sync.enabled} />
+            <CoverSettings canUpload />
           </Section>
           <Section title="Surface">
             <SurfaceSetting />

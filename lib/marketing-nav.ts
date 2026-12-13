@@ -43,3 +43,17 @@ export function visiblePrimaryLinks(
   const rest = links.filter((l) => l.feature !== "show_gifts");
   return [...gifts, ...rest];
 }
+
+/**
+ * Where the logged-out "Choose a gift" button goes: the first catalog that is
+ * switched on (the shop leads in V2, digital gifts in V1). Prefer a catalog
+ * over a single builder so visitors can browse first.
+ */
+export function chooseGiftHref(settings: SiteSettings): string {
+  const catalogs = [
+    settings.show_experiences ? ROUTES.experiences : null,
+    settings.show_gifts ? ROUTES.gifts : null,
+  ];
+  if (settings.site_mode === "v2") catalogs.reverse();
+  return catalogs.find((href) => href !== null) ?? ROUTES.register;
+}

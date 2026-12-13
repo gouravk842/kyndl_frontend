@@ -158,12 +158,12 @@ export function BuilderPanel({
 
           {/* Photos */}
           <Section title={`Photos (${doc.photos.length})`}>
-            <PhotoPicker canUpload={sync.enabled} />
+            <PhotoPicker canUpload />
           </Section>
 
           {/* Music */}
           <Section title="Music">
-            <MusicPicker canUpload={sync.enabled} />
+            <MusicPicker canUpload />
           </Section>
         </div>
       ),
@@ -306,7 +306,7 @@ function MusicPicker({ canUpload }: { canUpload: boolean }) {
       {music && url ? (
         <div className="flex items-center gap-2 rounded-lg border border-[#e3d2c5] bg-white px-3 py-2">
           <Music className="size-4 shrink-0 text-[#c75b39]" />
-          { }
+          {}
           <audio src={url} controls className="h-8 min-w-0 flex-1" />
           <button
             type="button"

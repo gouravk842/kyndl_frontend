@@ -16,7 +16,7 @@ import { useExperienceCatalog } from "@/hooks/use-experience-catalog";
 import { useMounted } from "@/hooks/use-mounted";
 import type { ExperienceView } from "@/lib/experience-catalog";
 import { experienceHref } from "@/lib/experiences";
-import { visiblePrimaryLinks } from "@/lib/marketing-nav";
+import { chooseGiftHref, visiblePrimaryLinks } from "@/lib/marketing-nav";
 import { cn } from "@/lib/utils";
 
 type Groups = ReturnType<typeof groupByCategory<ExperienceView>>;
@@ -438,12 +438,12 @@ function MobileDrawer({
           ) : (
             <>
               <KyndlButton
-                href={ROUTES.register}
+                href={chooseGiftHref(settings)}
                 size="lg"
                 className="w-full"
                 onClick={onClose}
               >
-                Get Started
+                Choose a gift
               </KyndlButton>
               <Link
                 href={ROUTES.login}

@@ -106,7 +106,7 @@ export function BuilderPanel({
               A front-facing selfie becomes the head in the holes. Until you
               upload one, a real stand-in face plays.
             </p>
-            <FacePicker canUpload={sync.enabled} />
+            <FacePicker canUpload />
             {!doc.face && (
               <p className="text-xs text-[#C75B39]">
                 Add a face before you share — drafts can save without one.

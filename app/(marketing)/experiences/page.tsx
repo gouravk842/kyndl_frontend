@@ -119,16 +119,16 @@ export default async function ExperiencesPage() {
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                  href={ROUTES.register}
+                  href={ROUTES.home}
                   className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#FF7A59] to-[#F2596F] px-8 text-base font-medium text-white kyndl-glow-warm transition-all duration-500 hover:-translate-y-0.5"
                 >
-                  Create an account
+                  Find your gift
                 </Link>
                 <Link
-                  href={ROUTES.home}
+                  href={ROUTES.login}
                   className="inline-flex h-12 items-center justify-center rounded-full border border-[#F2DACE] bg-white/70 px-8 text-base font-medium text-[#3A2A25] transition-all duration-500 hover:border-[#FF7A59]/50 hover:bg-white"
                 >
-                  Back to home
+                  Sign in
                 </Link>
               </div>
             </div>

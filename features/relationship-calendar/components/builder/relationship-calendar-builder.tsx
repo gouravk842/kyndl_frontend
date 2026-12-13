@@ -121,7 +121,7 @@ export function RelationshipCalendarBuilder() {
           event={editing.event}
           prefillDate={editing.prefillDate}
           prefill={editing.prefill}
-          canUpload={sync.enabled}
+          canUpload
           onClose={() => setEditing(false)}
         />
       )}

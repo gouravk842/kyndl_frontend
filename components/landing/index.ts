@@ -4,8 +4,6 @@ export { EmotionalShowcase } from "./emotional-showcase";
 export { ExperienceGallery } from "./experience-gallery";
 export { ExperienceStrip } from "./experience-strip";
 export { GiftCatalog } from "./gift-catalog";
-export { HeroSection } from "./hero-section";
-export { HowItWorks } from "./how-it-works";
 export { InteractiveShowcase } from "./interactive-showcase";
 export { KyndlButton } from "./kyndl-button";
 export { KyndlLogoMark } from "./kyndl-logo-mark";

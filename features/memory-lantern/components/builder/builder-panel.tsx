@@ -73,7 +73,7 @@ export function BuilderPanel({
           </Section>
 
           <Section title={`Moments (${doc.panes.length})`}>
-            <MomentsPicker canUpload={sync.enabled} />
+            <MomentsPicker canUpload />
           </Section>
 
           <Section title="The light">

@@ -127,7 +127,7 @@ export function GiftCatalog() {
                   ))}
                 </div>
               </div>
-              <KyndlButton href={ROUTES.register} className="group">
+              <KyndlButton href={ROUTES.experiences} className="group">
                 Start Customizing
                 <ArrowRight className="ml-2 size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </KyndlButton>

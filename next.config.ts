@@ -79,6 +79,8 @@ const CONNECT_ALLOWLIST = [
   "https://www.google-analytics.com",
   "https://analytics.google.com",
   "https://www.googletagmanager.com",
+  "https://accounts.google.com",
+  "https://oauth2.googleapis.com",
   "https://api.razorpay.com",
   "https://lumberjack.razorpay.com",
 ];
@@ -120,6 +122,7 @@ function contentSecurityPolicy(): string {
     // Razorpay Checkout opens its payment UI in a frame.
     "frame-src": [
       "'self'",
+      "https://accounts.google.com",
       "https://api.razorpay.com",
       "https://checkout.razorpay.com",
     ],

@@ -63,80 +63,80 @@ export function BuilderPanel({
 
           {/* Jar settings */}
           <Section title="The jar">
-          <Field label="For (recipient)">
-            <input
-              className={inputCls}
-              value={doc.recipientName}
-              onChange={(e) => setMeta({ recipientName: e.target.value })}
-              placeholder="my love"
-            />
-          </Field>
-          <Field label="Jar label">
-            <input
-              className={inputCls}
-              value={doc.jarLabel}
-              onChange={(e) => setMeta({ jarLabel: e.target.value })}
-              placeholder="open when you need me"
-            />
-          </Field>
-          <Field label="Opening message">
-            <textarea
-              className={`${inputCls} min-h-[80px] resize-y`}
-              value={doc.openingMessage}
-              onChange={(e) => setMeta({ openingMessage: e.target.value })}
-              placeholder="A welcome shown before any note is opened…"
-            />
-          </Field>
-          <Field label="Closing message">
-            <textarea
-              className={`${inputCls} min-h-[80px] resize-y`}
-              value={doc.closingMessage}
-              onChange={(e) => setMeta({ closingMessage: e.target.value })}
-              placeholder="The note shown once every slip has been opened…"
-            />
-          </Field>
-          <Field label="Background music">
-            <MusicPicker canUpload={sync.enabled} />
-          </Field>
-        </Section>
+            <Field label="For (recipient)">
+              <input
+                className={inputCls}
+                value={doc.recipientName}
+                onChange={(e) => setMeta({ recipientName: e.target.value })}
+                placeholder="my love"
+              />
+            </Field>
+            <Field label="Jar label">
+              <input
+                className={inputCls}
+                value={doc.jarLabel}
+                onChange={(e) => setMeta({ jarLabel: e.target.value })}
+                placeholder="open when you need me"
+              />
+            </Field>
+            <Field label="Opening message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.openingMessage}
+                onChange={(e) => setMeta({ openingMessage: e.target.value })}
+                placeholder="A welcome shown before any note is opened…"
+              />
+            </Field>
+            <Field label="Closing message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.closingMessage}
+                onChange={(e) => setMeta({ closingMessage: e.target.value })}
+                placeholder="The note shown once every slip has been opened…"
+              />
+            </Field>
+            <Field label="Background music">
+              <MusicPicker canUpload />
+            </Field>
+          </Section>
 
-        {/* Notes list */}
-        <Section
-          title={`Notes (${notes.length})`}
-          action={
-            <button
-              type="button"
-              onClick={() => setForm({ note: null })}
-              className="inline-flex items-center gap-1 rounded-full bg-[#ff7a59] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#f2596f]"
-            >
-              <Plus className="size-3.5" /> Add note
-            </button>
-          }
-        >
-          <ul className="space-y-1.5">
-            {notes.map((n, i) => (
-              <li key={n.id}>
-                <NoteRow
-                  note={n}
-                  thumbUrl={urlFor(n.image)}
-                  isFirst={i === 0}
-                  isLast={i === notes.length - 1}
-                  onEdit={() => setForm({ note: n })}
-                  onUp={() => moveNote(n.id, -1)}
-                  onDown={() => moveNote(n.id, 1)}
-                  onRemove={() => removeNote(n.id)}
-                />
-              </li>
-            ))}
-            {notes.length === 0 && (
-              <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-8 text-center text-sm text-[#92786c]">
-                No notes yet — tap{" "}
-                <span className="font-semibold text-[#c75b39]">Add note</span> to
-                fold your first slip into the jar.
-              </li>
-            )}
-          </ul>
-        </Section>
+          {/* Notes list */}
+          <Section
+            title={`Notes (${notes.length})`}
+            action={
+              <button
+                type="button"
+                onClick={() => setForm({ note: null })}
+                className="inline-flex items-center gap-1 rounded-full bg-[#ff7a59] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#f2596f]"
+              >
+                <Plus className="size-3.5" /> Add note
+              </button>
+            }
+          >
+            <ul className="space-y-1.5">
+              {notes.map((n, i) => (
+                <li key={n.id}>
+                  <NoteRow
+                    note={n}
+                    thumbUrl={urlFor(n.image)}
+                    isFirst={i === 0}
+                    isLast={i === notes.length - 1}
+                    onEdit={() => setForm({ note: n })}
+                    onUp={() => moveNote(n.id, -1)}
+                    onDown={() => moveNote(n.id, 1)}
+                    onRemove={() => removeNote(n.id)}
+                  />
+                </li>
+              ))}
+              {notes.length === 0 && (
+                <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-8 text-center text-sm text-[#92786c]">
+                  No notes yet — tap{" "}
+                  <span className="font-semibold text-[#c75b39]">Add note</span>{" "}
+                  to fold your first slip into the jar.
+                </li>
+              )}
+            </ul>
+          </Section>
         </div>
       ),
     },
@@ -153,7 +153,7 @@ export function BuilderPanel({
       {form && (
         <NoteFormModal
           note={form.note}
-          canUpload={sync.enabled}
+          canUpload
           onClose={() => setForm(null)}
         />
       )}

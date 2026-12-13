@@ -53,7 +53,7 @@ export default async function ExperienceProductPage({
   if (!exp || exp.status !== "live") notFound();
 
   const isEmbedded = exp.embedded === true;
-  const makeHref = exp.makeHref ?? ROUTES.register;
+  const makeHref = exp.makeHref ?? `/${exp.slug}/build`;
   const more = all
     .filter((e) => e.status === "live" && e.slug !== exp.slug)
     .slice(0, 3);
@@ -392,10 +392,10 @@ export default async function ExperienceProductPage({
                 </Link>
                 <ReferProductButton kind="experience" slug={exp.slug} />
                 <Link
-                  href={ROUTES.register}
+                  href={ROUTES.login}
                   className="inline-flex h-12 items-center justify-center rounded-full border border-[#F2DACE] bg-white/70 px-8 text-base font-medium text-[#3A2A25] transition-all duration-500 hover:border-[#FF7A59]/50 hover:bg-white"
                 >
-                  Create an account
+                  Sign in
                 </Link>
               </div>
             </div>

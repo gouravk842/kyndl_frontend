@@ -119,7 +119,7 @@ export function BuilderPanel({
 
           {/* The memories */}
           <Section title={`The memories (${doc.frames.length})`}>
-            <FramesPicker canUpload={sync.enabled} />
+            <FramesPicker canUpload />
           </Section>
 
           {/* The dedication — the last card */}
@@ -147,7 +147,7 @@ export function BuilderPanel({
           {/* Music */}
           <Section title="Music (optional)">
             <Field label="Track (loops while the album is open)">
-              <MusicPicker canUpload={sync.enabled} />
+              <MusicPicker canUpload />
             </Field>
           </Section>
         </div>

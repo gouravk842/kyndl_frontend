@@ -56,7 +56,7 @@ export type Experience = {
    * layout is unchanged. `liveHref` points at this same product page.
    */
   inlineEmbed?: boolean;
-  /** Where the "Make your own" CTA goes (a builder). Defaults to /register. */
+  /** Where the "Make your own" CTA goes (a builder). Defaults to `/${slug}/build`. */
   makeHref?: string;
   /**
    * Adults-only "Red Zone" experience. Kept off the main landing bento and

@@ -39,7 +39,13 @@ export function proxy(request: NextRequest) {
   // cookie has expired.
   const isAuthenticated = Boolean(accessToken || refreshToken);
 
-  if (isProtectedPath(pathname) && !isAuthenticated) {
+  // Builders are public for guests (draft stays on-device until Save & send).
+  // Other protected prefixes still require a session.
+  if (
+    isProtectedPath(pathname) &&
+    !isAuthenticated &&
+    !isBuilderPath(pathname)
+  ) {
     const loginUrl = new URL(ROUTES.login, request.url);
     // Preserve the full target (incl. `?id=` for editing) so login returns here.
     loginUrl.searchParams.set("callbackUrl", pathname + request.nextUrl.search);
@@ -49,8 +55,8 @@ export function proxy(request: NextRequest) {
   // A signed-in user has a dashboard, so the standalone `/<type>/build` builder is
   // never their surface — send them to the same builder embedded in the dashboard
   // shell (sidebar + header stay put). Editing (`?id=`) reopens that creation;
-  // otherwise it's a fresh build (`?new=<type>`). Builders are login-only (gated
-  // above), so in practice every real visit lands in the dashboard.
+  // otherwise reopen the type with `keep=1` so a guest draft claimed via the
+  // full login page is not wiped by the sync hook's `?new=` reset.
   if (isBuilderPath(pathname) && isAuthenticated) {
     const slug = pathname.split("/").filter(Boolean)[0];
     const id = request.nextUrl.searchParams.get("id");
@@ -60,6 +66,7 @@ export function proxy(request: NextRequest) {
       target.searchParams.set("edit", "1");
     } else if (slug) {
       target.searchParams.set("new", slug);
+      target.searchParams.set("keep", "1");
     }
     return NextResponse.redirect(target);
   }

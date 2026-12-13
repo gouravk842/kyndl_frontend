@@ -4,7 +4,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { ROUTES } from "@/constants/routes";
+import { EmailCodeSheet } from "@/features/auth/components/email-code-sheet";
 import { OpenPublicViewButton } from "@/features/dashboard/components/open-public-view-button";
+import { usePublishCreation } from "@/hooks/use-creations";
 import {
   type ScrapbookSync,
   useScrapbookSync,
@@ -156,19 +158,7 @@ export function ScrapbookBuilder() {
             dirty={sync.dirty}
             compact
           />
-          {sync.enabled && (
-            <ToolbarButton
-              primary
-              disabled={
-                sync.status === "saving" ||
-                sync.status === "loading" ||
-                !sync.dirty
-              }
-              onClick={sync.save}
-            >
-              {sync.status === "saving" ? "Saving…" : "Save"}
-            </ToolbarButton>
-          )}
+          <ScrapbookSaveSend sync={sync} />
         </div>
       </div>
 
@@ -187,6 +177,58 @@ export function ScrapbookBuilder() {
         </aside>
       </div>
     </div>
+  );
+}
+
+function ScrapbookSaveSend({ sync }: { sync: ScrapbookSync }) {
+  const [open, setOpen] = useState(false);
+  const publish = usePublishCreation();
+  const busy = sync.status === "saving" || publish.isPending;
+
+  async function send(creationId: string) {
+    await publish.mutateAsync({ id: creationId, title: "Scrapbook" });
+  }
+
+  if (!sync.enabled) {
+    return (
+      <>
+        <ToolbarButton primary onClick={() => setOpen(true)}>
+          Save & send
+        </ToolbarButton>
+        <EmailCodeSheet
+          open={open}
+          onOpenChange={setOpen}
+          experienceType="scrapbook"
+          onSignedIn={async () => {
+            const result = await sync.claimAndSave();
+            await send(result.creationId);
+          }}
+        />
+      </>
+    );
+  }
+
+  return (
+    <>
+      {sync.dirty ? (
+        <ToolbarButton
+          disabled={busy || sync.status === "loading"}
+          onClick={sync.save}
+        >
+          {sync.status === "saving" ? "Saving…" : "Save"}
+        </ToolbarButton>
+      ) : null}
+      <ToolbarButton
+        primary
+        disabled={busy || sync.status === "loading"}
+        onClick={async () => {
+          const result = await sync.claimAndSave();
+          await send(result.creationId);
+        }}
+      >
+        {busy ? "Working…" : "Save & send"}
+      </ToolbarButton>
+    </>
   );
 }
 

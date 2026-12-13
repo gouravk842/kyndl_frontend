@@ -137,7 +137,7 @@ export function BuilderPanel({
       {editing !== false && (
         <PlaceFormModal
           place={editing}
-          canUpload={sync.enabled}
+          canUpload
           onClose={() => setEditing(false)}
         />
       )}

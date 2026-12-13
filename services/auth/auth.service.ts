@@ -1,7 +1,13 @@
 import { apiRequest } from "@/services/api/client";
 import type {
   AuthSession,
+  EmailCodeRequestPayload,
+  EmailCodeSession,
+  EmailCodeVerifyPayload,
   LoginCredentials,
+  OAuthLoginPayload,
+  OAuthProviderInfo,
+  OAuthSession,
   PasswordResetConfirmPayload,
   PasswordResetRequestPayload,
   RegisterPayload,
@@ -83,6 +89,39 @@ export const authService = {
     return apiRequest<{ detail: string }>({
       method: "POST",
       url: `${AUTH_BASE}/password-reset/confirm`,
+      data: payload,
+    });
+  },
+
+  /** Email a one-time sign-in code (creates a pending account when new). */
+  requestEmailCode(payload: EmailCodeRequestPayload) {
+    return apiRequest<{ detail: string; email: string }>({
+      method: "POST",
+      url: `${AUTH_BASE}/email-code/request`,
+      data: payload,
+    });
+  },
+
+  /** Redeem the emailed code; the BFF sets cookies and returns the user. */
+  verifyEmailCode(payload: EmailCodeVerifyPayload) {
+    return apiRequest<EmailCodeSession>({
+      method: "POST",
+      url: `${AUTH_BASE}/email-code/verify`,
+      data: payload,
+    });
+  },
+
+  listOAuthProviders() {
+    return apiRequest<OAuthProviderInfo[]>({
+      method: "GET",
+      url: `${AUTH_BASE}/oauth/providers`,
+    });
+  },
+
+  oauthLogin(provider: string, payload: OAuthLoginPayload) {
+    return apiRequest<OAuthSession>({
+      method: "POST",
+      url: `${AUTH_BASE}/oauth/${provider}/login`,
       data: payload,
     });
   },

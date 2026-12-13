@@ -643,6 +643,23 @@
   animation: kyndl-drift 7s ease-in-out infinite;
 }
 
+/* Homepage ribbon of occasions. The track holds four copies of the word
+   list, so sliding it by a quarter of its width loops without a seam. */
+@keyframes kyndl-marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+.kyndl-marquee {
+  animation: kyndl-marquee 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kyndl-marquee,
+  .kyndl-home .kyndl-drift {
+    animation: none;
+  }
+}
+
 /* ── Scrapbook: page ruling overlays ─────────────────────────────
    Drawn on a child layer over the paper surface so the lines sit beneath
    placed elements but above the background tint. Kept unlayered (outside

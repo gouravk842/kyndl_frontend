@@ -95,7 +95,7 @@ export function MarketingFooter() {
       title: "Account",
       links: [
         { href: ROUTES.login, label: "Log in" },
-        { href: ROUTES.register, label: "Get started" },
+        { href: ROUTES.experiences, label: "Get started" },
         { href: ROUTES.dashboard, label: "Dashboard" },
       ],
     },
@@ -103,7 +103,7 @@ export function MarketingFooter() {
 
   const blurb = isV2
     ? "A small individual-run shop for thoughtful gifts and jewellery — made to feel personal, delivered across India."
-    : "Keep the days in a Memory Bank, then grow them into something they can hold — a scrapbook, a sky, a jar — sent with a private link.";
+    : "Digital gifts for the people you love. Choose one, add your photos and words, and send it with a private link.";
 
   return (
     <footer className="relative overflow-hidden border-t border-[#F2DACE] bg-[#FCEEE3]">

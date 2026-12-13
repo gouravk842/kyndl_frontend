@@ -80,7 +80,7 @@ export function BuilderPanel({
 
           {/* Photos */}
           <Section title={`Photos (${doc.photos.length})`}>
-            <PhotosPicker canUpload={sync.enabled} />
+            <PhotosPicker canUpload />
           </Section>
 
           {/* The song */}
@@ -102,7 +102,7 @@ export function BuilderPanel({
               />
             </Field>
             <Field label="Track (plays when they press play)">
-              <MusicPicker canUpload={sync.enabled} />
+              <MusicPicker canUpload />
             </Field>
           </Section>
 

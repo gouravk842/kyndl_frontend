@@ -58,7 +58,7 @@ export function BuilderExperience() {
         open={dialog.open}
         onOpenChange={(open) => setDialog((d) => ({ ...d, open }))}
         memoryId={dialog.id}
-        canUpload={sync.enabled}
+        canUpload
         onSaved={setFocusId}
       />
 

@@ -264,7 +264,7 @@ export function BuilderPanel({
       {form && (
         <ReasonFormModal
           reason={form.reason}
-          canUpload={sync.enabled}
+          canUpload
           onClose={() => setForm(null)}
         />
       )}

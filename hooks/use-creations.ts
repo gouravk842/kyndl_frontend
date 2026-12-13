@@ -3,7 +3,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { ANALYTICS_EVENTS } from "@/constants/analytics-events";
 import { queryKeys } from "@/constants/query-keys";
+import { track } from "@/services/analytics/analytics.service";
 import { creationService } from "@/services/creations/creation.service";
 import { paymentService } from "@/services/payments/payment.service";
 import { openRazorpayCheckout } from "@/services/payments/razorpay";
@@ -78,10 +80,19 @@ export function usePublishCreation() {
           reference_id: creation.id,
           idempotency_key: `publish:${creation.id}`,
         });
+        track({
+          name: ANALYTICS_EVENTS.CHECKOUT_STARTED,
+          properties: { creation_id: creation.id, product: product.code },
+        });
+        const user = useAuthStore.getState().user;
         const success = await openRazorpayCheckout({
           checkout,
           name: product.name,
           description: `Publish "${creation.title || "your creation"}"`,
+          prefill: {
+            email: user?.email,
+            name: user?.full_name,
+          },
         });
         if (!success) throw new Error(PAYMENT_CANCELLED);
 

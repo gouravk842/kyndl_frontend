@@ -365,10 +365,10 @@ export function MemoryPagesLanding({ exp, more, makeHref }: Props) {
                   Make your own
                 </Link>
                 <Link
-                  href={ROUTES.register}
+                  href={ROUTES.login}
                   className="inline-flex h-12 items-center justify-center rounded-full border border-[#F2DACE] bg-white/70 px-8 text-base font-medium text-[#3A2A25] transition-all duration-500 hover:border-[#FF7A59]/50 hover:bg-white"
                 >
-                  Create an account
+                  Sign in
                 </Link>
               </div>
             </div>

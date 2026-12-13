@@ -35,90 +35,90 @@ export function BuilderPanel({
         <div className="space-y-7">
           {/* The board */}
           <Section title="The board">
-          <Field label="Name (big, colourful)">
-            <input
-              className={inputCls}
-              value={doc.name}
-              maxLength={60}
-              onChange={(e) => setMeta({ name: e.target.value })}
-              placeholder="Rodrick"
-            />
-          </Field>
-          <Field label="Caption (optional, under the string)">
-            <input
-              className={inputCls}
-              value={doc.caption}
-              onChange={(e) => setMeta({ caption: e.target.value })}
-              placeholder="Happy Birthday · 2024"
-            />
-          </Field>
-          <Field label="Board style">
-            <div className="flex flex-wrap gap-2">
-              {THEME_ORDER.map((key) => {
-                const t = THEMES[key];
-                const active = doc.theme === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-label={`${t.name} board`}
-                    aria-pressed={active}
-                    onClick={() => setTheme(key)}
-                    className={[
-                      "h-12 w-16 overflow-hidden rounded-lg border-2 transition-transform",
-                      active
-                        ? "border-[#ff7a59] ring-2 ring-[#ff7a59]/30"
-                        : "border-black/10 hover:scale-105",
-                    ].join(" ")}
-                    style={{ background: t.board }}
-                    title={t.name}
-                  />
-                );
-              })}
-            </div>
-          </Field>
-        </Section>
+            <Field label="Name (big, colourful)">
+              <input
+                className={inputCls}
+                value={doc.name}
+                maxLength={60}
+                onChange={(e) => setMeta({ name: e.target.value })}
+                placeholder="Rodrick"
+              />
+            </Field>
+            <Field label="Caption (optional, under the string)">
+              <input
+                className={inputCls}
+                value={doc.caption}
+                onChange={(e) => setMeta({ caption: e.target.value })}
+                placeholder="Happy Birthday · 2024"
+              />
+            </Field>
+            <Field label="Board style">
+              <div className="flex flex-wrap gap-2">
+                {THEME_ORDER.map((key) => {
+                  const t = THEMES[key];
+                  const active = doc.theme === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-label={`${t.name} board`}
+                      aria-pressed={active}
+                      onClick={() => setTheme(key)}
+                      className={[
+                        "h-12 w-16 overflow-hidden rounded-lg border-2 transition-transform",
+                        active
+                          ? "border-[#ff7a59] ring-2 ring-[#ff7a59]/30"
+                          : "border-black/10 hover:scale-105",
+                      ].join(" ")}
+                      style={{ background: t.board }}
+                      title={t.name}
+                    />
+                  );
+                })}
+              </div>
+            </Field>
+          </Section>
 
-        {/* Photos */}
-        <Section title={`Photos on the string (${doc.photos.length})`}>
-          <PhotosPicker canUpload={sync.enabled} />
-        </Section>
+          {/* Photos */}
+          <Section title={`Photos on the string (${doc.photos.length})`}>
+            <PhotosPicker canUpload />
+          </Section>
 
-        {/* Music */}
-        <Section title="Music">
-          <Field label="Track (plays behind the board)">
-            <MusicPicker canUpload={sync.enabled} />
-          </Field>
-        </Section>
+          {/* Music */}
+          <Section title="Music">
+            <Field label="Track (plays behind the board)">
+              <MusicPicker canUpload />
+            </Field>
+          </Section>
 
-        {/* The gift box */}
-        <Section title="The gift box">
-          <Field label="Seal emblem (a number or ♥)">
-            <input
-              className={inputCls}
-              value={doc.giftLabel}
-              maxLength={8}
-              onChange={(e) => setMeta({ giftLabel: e.target.value })}
-              placeholder="3"
-            />
-          </Field>
-          <Field label="Hidden message heading">
-            <input
-              className={inputCls}
-              value={doc.hidden.heading}
-              onChange={(e) => setHidden({ heading: e.target.value })}
-              placeholder="Happy Birthday"
-            />
-          </Field>
-          <Field label="Hidden message">
-            <textarea
-              className={`${inputCls} min-h-[120px] resize-y`}
-              value={doc.hidden.body}
-              onChange={(e) => setHidden({ body: e.target.value })}
-              placeholder="The note they read when they open the box…"
-            />
-          </Field>
-        </Section>
+          {/* The gift box */}
+          <Section title="The gift box">
+            <Field label="Seal emblem (a number or ♥)">
+              <input
+                className={inputCls}
+                value={doc.giftLabel}
+                maxLength={8}
+                onChange={(e) => setMeta({ giftLabel: e.target.value })}
+                placeholder="3"
+              />
+            </Field>
+            <Field label="Hidden message heading">
+              <input
+                className={inputCls}
+                value={doc.hidden.heading}
+                onChange={(e) => setHidden({ heading: e.target.value })}
+                placeholder="Happy Birthday"
+              />
+            </Field>
+            <Field label="Hidden message">
+              <textarea
+                className={`${inputCls} min-h-[120px] resize-y`}
+                value={doc.hidden.body}
+                onChange={(e) => setHidden({ body: e.target.value })}
+                placeholder="The note they read when they open the box…"
+              />
+            </Field>
+          </Section>
         </div>
       ),
     },
@@ -189,7 +189,11 @@ function PhotosPicker({ canUpload }: { canUpload: boolean }) {
               >
                 {url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- transient/presigned URL
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <img
+                    src={url}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
                 ) : (
                   <div className="grid h-full place-items-center text-[#c9b4a5]">
                     <ImagePlus className="size-5" />

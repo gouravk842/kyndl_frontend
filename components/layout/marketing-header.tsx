@@ -17,7 +17,7 @@ import { useSiteSettings } from "@/components/site-settings/site-settings-provid
 import { ROUTES } from "@/constants/routes";
 import { CartButton } from "@/features/gifts/components/cart-button";
 import { NotificationBell } from "@/features/notifications/components/notification-bell";
-import { visiblePrimaryLinks } from "@/lib/marketing-nav";
+import { chooseGiftHref, visiblePrimaryLinks } from "@/lib/marketing-nav";
 import { hasRedZoneConsent, setRedZoneConsent } from "@/lib/red-zone-consent";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
@@ -178,7 +178,11 @@ export function MarketingHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          {settings.show_cart && settings.show_gifts ? <CartButton /> : null}
+          {settings.show_cart &&
+          settings.show_gifts &&
+          pathname !== ROUTES.home ? (
+            <CartButton />
+          ) : null}
           {isLoggedIn && <NotificationBell keepAlive={false} />}
           {!isHydrated ? (
             <div
@@ -196,8 +200,8 @@ export function MarketingHeader() {
                 Log in
                 <LinkPendingHint />
               </Link>
-              <KyndlButton href={ROUTES.register} size="default">
-                Get Started
+              <KyndlButton href={chooseGiftHref(settings)} size="default">
+                Choose a gift
               </KyndlButton>
             </>
           )}

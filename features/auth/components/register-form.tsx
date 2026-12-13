@@ -94,6 +94,14 @@ export function RegisterForm() {
           >
             Sign in
           </Link>
+          {" · "}
+          Prefer no password?{" "}
+          <Link
+            href={withCallbackUrl(ROUTES.login, callbackUrl)}
+            className="font-medium text-[#C75B39] underline-offset-4 hover:underline"
+          >
+            Get an email code
+          </Link>
         </p>
       </form>
     </AuthSheet>

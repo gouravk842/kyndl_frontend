@@ -43,3 +43,36 @@ export interface PasswordResetConfirmPayload {
 export interface AuthSession {
   user: User;
 }
+
+export interface EmailCodeRequestPayload {
+  email: string;
+}
+
+export interface EmailCodeVerifyPayload {
+  email: string;
+  otp: string;
+}
+
+/** Session plus whether this sign-in created the account. */
+export interface EmailCodeSession extends AuthSession {
+  created?: boolean;
+}
+
+export interface OAuthProviderInfo {
+  id: string;
+  name: string;
+  grant_types: string[];
+}
+
+export interface OAuthLoginPayload {
+  id_token?: string;
+  access_token?: string;
+  code?: string;
+  redirect_uri?: string;
+}
+
+/** Session from OAuth login; may report created/linked. */
+export interface OAuthSession extends AuthSession {
+  created?: boolean;
+  linked?: boolean;
+}

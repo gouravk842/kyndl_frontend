@@ -191,7 +191,8 @@ export async function djangoFetch(
   );
   const headers = buildHeaders({
     accessToken: init.accessToken,
-    json: true,
+    // Only set Content-Type when we actually send a JSON body (POST/PUT/PATCH).
+    json: init.body !== undefined,
     requestId,
     extra: init.headers,
   });
@@ -301,9 +302,17 @@ interface TokenPayload {
  */
 export function sessionResponse(result: DjangoResult): NextResponse {
   if (result.status >= 200 && result.status < 300) {
-    const payload = (result.body ?? {}) as TokenPayload;
+    const payload = (result.body ?? {}) as TokenPayload & {
+      created?: boolean;
+    };
+    const body: Record<string, unknown> = { user: payload.user ?? null };
+    // Passwordless email-code verify reports whether this call created the
+    // account; forward it so the client can tailor the post-sign-in copy.
+    if (typeof payload.created === "boolean") {
+      body.created = payload.created;
+    }
     const response = NextResponse.json(
-      { user: payload.user ?? null },
+      body,
       result.requestId
         ? { headers: { [REQUEST_ID_HEADER]: result.requestId } }
         : undefined,

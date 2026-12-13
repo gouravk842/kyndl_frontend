@@ -4,12 +4,21 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { ANALYTICS_EVENTS } from "@/constants/analytics-events";
 import { queryKeys } from "@/constants/query-keys";
 import {
   minAssetExpiresIn,
   usePresignedAssetRefresh,
 } from "@/hooks/use-presigned-asset-refresh";
+import {
+  collectFileIds,
+  hydrateGuestPreviewUrls,
+  isLocalFileId,
+  remapFileIds,
+} from "@/lib/guest-files";
+import { track } from "@/services/analytics/analytics.service";
 import { creationService } from "@/services/creations/creation.service";
+import { fileService } from "@/services/files/file.service";
 import { useAuthStore } from "@/store/auth.store";
 import type { CreationAsset } from "@/types/creation";
 
@@ -39,8 +48,18 @@ export interface CreationSync {
   myRole: "owner" | "admin" | "contributor" | null;
   /** True when the local document has edits not yet saved to the server. */
   dirty: boolean;
+  /** Experience slug this sync is bound to. */
+  type: string;
   /** Persist the current document (creates the record on first save). */
   save: () => void;
+  /**
+   * Flush any guest-staged (`local:`) media, create/update the creation, and
+   * resolve with its id. Used by Save & send after sign-in.
+   */
+  claimAndSave: () => Promise<{
+    creationId: string;
+    publicToken: string | null;
+  }>;
 }
 
 /** Zustand persist hydration helpers used to wipe a draft after rehydrate. */
@@ -77,8 +96,8 @@ export interface CreationSyncConfig<TContent> {
  * wraps this with its own store selectors (see `hooks/use-*-sync.ts`); the
  * create/load/save/dirty/URL-stamping logic lives here, once.
  *
- * - Signed out: a no-op (`disabled`). The store's localStorage persistence keeps
- *   the on-device draft, so nothing regresses.
+ * - Signed out: cloud sync is disabled. The store's localStorage persistence
+ *   keeps the draft, guest photos live in IndexedDB, and Save & send claims them.
  * - Signed in: loads an existing creation when `?id=` is present and saves on
  *   demand. The first save creates the record and stamps its id into the URL so
  *   a refresh reopens the same creation. Edits are tracked by reference identity
@@ -121,7 +140,14 @@ export function useCreationSync<TContent>(
     const reset = resetDraftRef.current;
     const persistApi = draftPersistRef.current;
     if (!reset || !persistApi) return;
-    if (searchParams.get("new") !== type || searchParams.get("id")) return;
+    // `keep=1` means the visitor just signed in with a local draft — do not wipe.
+    if (
+      searchParams.get("new") !== type ||
+      searchParams.get("id") ||
+      searchParams.get("keep") === "1"
+    ) {
+      return;
+    }
     const wipe = () => {
       if (wipedDraft.current) return;
       wipedDraft.current = true;
@@ -161,6 +187,44 @@ export function useCreationSync<TContent>(
     savedDocRef.current = savedDoc;
   }, [doc, savedDoc]);
 
+  // Restore object URLs for guest-staged photos after localStorage rehydrates.
+  const hydratedGuestMedia = useRef(false);
+  useEffect(() => {
+    if (enabled || hydratedGuestMedia.current) return;
+    const persistApi = draftPersistRef.current;
+    const run = async () => {
+      if (hydratedGuestMedia.current) return;
+      hydratedGuestMedia.current = true;
+      const ids = [...collectFileIds(docRef.current)].filter(isLocalFileId);
+      if (ids.length === 0) return;
+      const urls = await hydrateGuestPreviewUrls(ids);
+      if (Object.keys(urls).length === 0) return;
+      load(docRef.current, urls);
+    };
+    if (!persistApi) {
+      void run();
+      return;
+    }
+    if (persistApi.hasHydrated()) {
+      void run();
+      return;
+    }
+    return persistApi.onFinishHydration(() => {
+      void run();
+    });
+  }, [enabled, load]);
+
+  // Funnel: builder opened (once per mount, guest or signed-in).
+  const trackedOpen = useRef(false);
+  useEffect(() => {
+    if (!isHydrated || trackedOpen.current) return;
+    trackedOpen.current = true;
+    track({
+      name: ANALYTICS_EVENTS.BUILDER_OPENED,
+      properties: { type, signed_in: enabled },
+    });
+  }, [isHydrated, enabled, type]);
+
   useEffect(() => {
     if (!detailQuery.data) return;
     const { content, assets } = detailQuery.data;
@@ -197,6 +261,8 @@ export function useCreationSync<TContent>(
       // Reflect the id in the URL so a refresh reopens the same creation.
       const params = new URLSearchParams(searchParams.toString());
       params.set("id", creation.id);
+      params.delete("new");
+      params.delete("keep");
       router.replace(`?${params.toString()}`, { scroll: false });
       queryClient.invalidateQueries({ queryKey: queryKeys.creations.all });
     },
@@ -238,6 +304,58 @@ export function useCreationSync<TContent>(
     else createMutation.mutate(snapshot);
   }, [enabled, creationId, doc, createMutation, updateMutation]);
 
+  const claimAndSave = useCallback(async () => {
+    if (!useAuthStore.getState().isAuthenticated) {
+      throw new Error("Sign in before saving your gift.");
+    }
+
+    let snapshot = docRef.current;
+    const localIds = [...collectFileIds(snapshot)].filter(isLocalFileId);
+    if (localIds.length > 0) {
+      const map = await fileService.flushLocal(localIds);
+      snapshot = remapFileIds(snapshot, map);
+      // Document now points at real fileIds; the next detail fetch fills
+      // presigned preview URLs. Keep editing uninterrupted meanwhile.
+      load(snapshot);
+      docRef.current = snapshot;
+    }
+
+    setSavedDoc(snapshot);
+
+    if (creationId) {
+      await creationService.update<TContent>(creationId, {
+        title: makeTitle(snapshot),
+        content: snapshot,
+      });
+      track({
+        name: ANALYTICS_EVENTS.BUILDER_DRAFT_CLAIMED,
+        properties: { type, creation_id: creationId, created: false },
+      });
+      return { creationId, publicToken: null };
+    }
+
+    const creation = await creationService.create<TContent>({
+      type,
+      title: makeTitle(snapshot),
+      content: snapshot,
+    });
+    setCreationId(creation.id);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("id", creation.id);
+    params.delete("new");
+    params.delete("keep");
+    router.replace(`?${params.toString()}`, { scroll: false });
+    queryClient.invalidateQueries({ queryKey: queryKeys.creations.all });
+    track({
+      name: ANALYTICS_EVENTS.BUILDER_DRAFT_CLAIMED,
+      properties: { type, creation_id: creation.id, created: true },
+    });
+    return {
+      creationId: creation.id,
+      publicToken: creation.public_token ?? null,
+    };
+  }, [creationId, load, makeTitle, queryClient, router, searchParams, type]);
+
   const isSaving = createMutation.isPending || updateMutation.isPending;
   const isError = createMutation.isError || updateMutation.isError;
   const hasSaved = createMutation.isSuccess || updateMutation.isSuccess;
@@ -257,7 +375,17 @@ export function useCreationSync<TContent>(
   const publicToken =
     detailQuery.data?.public_token ?? createMutation.data?.public_token ?? null;
 
-  return { status, enabled, creationId, publicToken, myRole, dirty, save };
+  return {
+    status,
+    enabled,
+    creationId,
+    publicToken,
+    myRole,
+    dirty,
+    type,
+    save,
+    claimAndSave,
+  };
 }
 
 function assetUrlMap(

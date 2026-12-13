@@ -57,3 +57,15 @@ export const resetPasswordSchema = z
   });
 
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
+
+export const emailCodeRequestSchema = z.object({
+  email: z.email("Enter a valid email address"),
+});
+
+export type EmailCodeRequestFormValues = z.infer<typeof emailCodeRequestSchema>;
+
+export const emailCodeVerifySchema = z.object({
+  otp,
+});
+
+export type EmailCodeVerifyFormValues = z.infer<typeof emailCodeVerifySchema>;
