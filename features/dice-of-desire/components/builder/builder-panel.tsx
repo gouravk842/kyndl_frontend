@@ -10,6 +10,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { DiceOfDesireSync } from "@/hooks/use-dice-of-desire-sync";
 
 import { GRID_SIZE, HEAT_META, type Position } from "../../config";
@@ -55,8 +56,12 @@ export function BuilderPanel({
               </button>
             </div>
           )}
-          {/* Game settings */}
-          <Section title="The game">
+          <p className="-mt-2 text-xs text-white/45">
+            They roll two dice to land on a square. Fill empty cells from the
+            bank, or tap any square to rewrite it.
+          </p>
+
+          <Section title="Who it's for">
             <Field label="For (recipient)">
               <input
                 className={inputCls}
@@ -65,29 +70,11 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
-            <Field label="Game title">
-              <input
-                className={inputCls}
-                value={doc.gameTitle}
-                onChange={(e) => setMeta({ gameTitle: e.target.value })}
-                placeholder="Roll for us"
-              />
-            </Field>
-            <Field label="Cover message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown on the table, before the first roll…"
-              />
-            </Field>
           </Section>
 
-          {/* The grid */}
           <Section title="The board (6 × 6)">
             <p className="-mt-1 text-xs text-white/40">
-              The first die picks the row, the second the column. Tap any square
-              to reword it.
+              First die = row, second = column. Tap a square to edit.
             </p>
             <button
               type="button"
@@ -132,6 +119,25 @@ export function BuilderPanel({
               </table>
             </div>
           </Section>
+
+          <MoreOptions tone="night" label="Game title & cover">
+            <Field label="Game title">
+              <input
+                className={inputCls}
+                value={doc.gameTitle}
+                onChange={(e) => setMeta({ gameTitle: e.target.value })}
+                placeholder="Roll for us"
+              />
+            </Field>
+            <Field label="Cover message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown on the table, before the first roll…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

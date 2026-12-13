@@ -11,6 +11,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { TwentyFourReasonsSync } from "@/hooks/use-twenty-four-reasons-sync";
 
 import { INTERVAL_PRESETS, type Reason } from "../../config";
@@ -83,6 +84,11 @@ export function BuilderPanel({
             </p>
           )}
 
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Start with a few reasons — you can fill toward 24 anytime. Starter
+            pack is the fastest path.
+          </p>
+
           <Section title="The keepsake">
             <Field label="Their name">
               <input
@@ -108,33 +114,96 @@ export function BuilderPanel({
                 placeholder="24 Reasons"
               />
             </Field>
-            <Field label="Intro">
-              <textarea
-                className={`${inputCls} min-h-[72px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown above the sealed gallery…"
-              />
-            </Field>
-            <label className="inline-flex cursor-pointer items-center gap-2 pt-1 text-sm text-[#5a433a]">
-              <input
-                type="checkbox"
-                checked={girlfriendDay}
-                onChange={(e) => setGirlfriendDay(e.target.checked)}
-                className="size-4 rounded border-[#e3d2c5] accent-[#c75b39]"
-              />
-              Girlfriend Day
-            </label>
-            {girlfriendDay && (
-              <p className="text-[0.7rem] text-[#b29a89]">
-                Seal packaging · anchor set to Aug 1 midnight (your local time).
-                Load the starter pack for 24 reasons.
-              </p>
-            )}
+            <MoreOptions label="Intro & Girlfriend Day">
+              <Field label="Intro">
+                <textarea
+                  className={`${inputCls} min-h-[72px] resize-y`}
+                  value={doc.intro}
+                  onChange={(e) => setMeta({ intro: e.target.value })}
+                  placeholder="Shown above the sealed gallery…"
+                />
+              </Field>
+              <label className="inline-flex cursor-pointer items-center gap-2 pt-1 text-sm text-[#5a433a]">
+                <input
+                  type="checkbox"
+                  checked={girlfriendDay}
+                  onChange={(e) => setGirlfriendDay(e.target.checked)}
+                  className="size-4 rounded border-[#e3d2c5] accent-[#c75b39]"
+                />
+                Girlfriend Day
+              </label>
+              {girlfriendDay && (
+                <p className="text-[0.7rem] text-[#b29a89]">
+                  Seal packaging · anchor set to Aug 1 midnight (your local
+                  time). Load the starter pack for 24 reasons.
+                </p>
+              )}
+            </MoreOptions>
           </Section>
 
-          <Section title="Schedule">
-            <Field label="Anchor (first unlock)">
+          <Section
+            title={`Your reasons (${reasons.length}/24)`}
+            action={
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    loadStarterPack();
+                    toast.success("Starter pack loaded.");
+                  }}
+                  className="rounded-full border border-[#d4a373]/50 px-2.5 py-1.5 text-[0.7rem] font-semibold text-[#c75b39] transition-colors hover:bg-[#fff6ec]"
+                >
+                  Starter pack
+                </button>
+                <button
+                  type="button"
+                  onClick={openAdd}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#c75b39] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B11226]"
+                >
+                  <Plus className="size-3.5" /> Add
+                </button>
+              </div>
+            }
+          >
+            <ul className="space-y-1.5">
+              {reasons.map((r, i) => (
+                <li key={r.id}>
+                  <ReasonRow
+                    reason={r}
+                    open={isReasonOpen(r, now)}
+                    isFirst={i === 0}
+                    isLast={i === reasons.length - 1}
+                    onEdit={() => {
+                      selectReason(r.id);
+                      setForm({ reason: r });
+                    }}
+                    onUp={() => moveReason(r.id, -1)}
+                    onDown={() => moveReason(r.id, 1)}
+                    onRemove={() => removeReason(r.id)}
+                  />
+                </li>
+              ))}
+              {reasons.length === 0 && (
+                <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-8 text-center text-sm text-[#92786c]">
+                  Load the{" "}
+                  <button
+                    type="button"
+                    onClick={() => loadStarterPack()}
+                    className="font-semibold text-[#c75b39] hover:underline"
+                  >
+                    starter pack
+                  </button>{" "}
+                  for a full day, or tap Add for just a few.
+                </li>
+              )}
+            </ul>
+          </Section>
+
+          <MoreOptions
+            label="Schedule"
+            hint="When the first reason opens, and how far apart"
+          >
+            <Field label="First unlock">
               <input
                 type="datetime-local"
                 className={inputCls}
@@ -189,65 +258,7 @@ export function BuilderPanel({
             >
               Apply schedule
             </button>
-          </Section>
-
-          <Section
-            title={`Timeline (${reasons.length}/24)`}
-            action={
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    loadStarterPack();
-                    toast.success("Starter pack loaded.");
-                  }}
-                  className="rounded-full border border-[#d4a373]/50 px-2.5 py-1.5 text-[0.7rem] font-semibold text-[#c75b39] transition-colors hover:bg-[#fff6ec]"
-                >
-                  Starter pack
-                </button>
-                <button
-                  type="button"
-                  onClick={openAdd}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#c75b39] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B11226]"
-                >
-                  <Plus className="size-3.5" /> Add
-                </button>
-              </div>
-            }
-          >
-            <ul className="space-y-1.5">
-              {reasons.map((r, i) => (
-                <li key={r.id}>
-                  <ReasonRow
-                    reason={r}
-                    open={isReasonOpen(r, now)}
-                    isFirst={i === 0}
-                    isLast={i === reasons.length - 1}
-                    onEdit={() => {
-                      selectReason(r.id);
-                      setForm({ reason: r });
-                    }}
-                    onUp={() => moveReason(r.id, -1)}
-                    onDown={() => moveReason(r.id, 1)}
-                    onRemove={() => removeReason(r.id)}
-                  />
-                </li>
-              ))}
-              {reasons.length === 0 && (
-                <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-8 text-center text-sm text-[#92786c]">
-                  Load the{" "}
-                  <button
-                    type="button"
-                    onClick={() => loadStarterPack()}
-                    className="font-semibold text-[#c75b39] hover:underline"
-                  >
-                    starter pack
-                  </button>{" "}
-                  or tap Add to begin.
-                </li>
-              )}
-            </ul>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

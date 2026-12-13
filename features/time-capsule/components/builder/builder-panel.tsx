@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import { THEME_ORDER, THEMES } from "@/features/time-capsule/config";
 import type { TimeCapsuleSync } from "@/hooks/use-time-capsule-sync";
 import { fileService } from "@/services/files/file.service";
@@ -55,30 +56,17 @@ export function BuilderPanel({
             </button>
           )}
 
-          {/* The capsule */}
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Pick the unlock day and write the letter — extras are optional.
+          </p>
+
           <Section title="The capsule">
-            <Field label="Title">
-              <input
-                className={inputCls}
-                value={doc.title}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="Open when it's time"
-              />
-            </Field>
             <Field label="For (recipient)">
               <input
                 className={inputCls}
                 value={doc.recipientName}
                 onChange={(e) => setMeta({ recipientName: e.target.value })}
                 placeholder="my love"
-              />
-            </Field>
-            <Field label="From (sender)">
-              <input
-                className={inputCls}
-                value={doc.senderName}
-                onChange={(e) => setMeta({ senderName: e.target.value })}
-                placeholder="me"
               />
             </Field>
             <Field label="Unlocks on">
@@ -88,6 +76,72 @@ export function BuilderPanel({
                 value={isoToInput(doc.unlockDate)}
                 onChange={(e) => setMeta({ unlockDate: e.target.value })}
               />
+            </Field>
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={doc.title}
+                onChange={(e) => setMeta({ title: e.target.value })}
+                placeholder="Open when it's time"
+              />
+            </Field>
+          </Section>
+
+          <Section title="The letter">
+            <Field label="Message">
+              <textarea
+                className={`${inputCls} min-h-[140px] resize-y`}
+                value={doc.letter.body}
+                onChange={(e) => setLetter({ body: e.target.value })}
+                placeholder="Everything you want them to read when it opens…"
+              />
+            </Field>
+            <MoreOptions label="Greeting & sign-off">
+              <Field label="Greeting">
+                <input
+                  className={inputCls}
+                  value={doc.letter.greeting}
+                  onChange={(e) => setLetter({ greeting: e.target.value })}
+                  placeholder="Dear you,"
+                />
+              </Field>
+              <Field label="Sign-off">
+                <input
+                  className={inputCls}
+                  value={doc.letter.signoff}
+                  onChange={(e) => setLetter({ signoff: e.target.value })}
+                  placeholder="Always yours,"
+                />
+              </Field>
+              <Field label="From (sender)">
+                <input
+                  className={inputCls}
+                  value={doc.senderName}
+                  onChange={(e) => setMeta({ senderName: e.target.value })}
+                  placeholder="me"
+                />
+              </Field>
+            </MoreOptions>
+          </Section>
+
+          <MoreOptions
+            label="Photos, music & look"
+            hint="Optional media, teaser, and theme"
+            defaultOpen={doc.photos.length > 0}
+          >
+            <Field label="Teaser (while sealed)">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.teaser}
+                onChange={(e) => setMeta({ teaser: e.target.value })}
+                placeholder="Shown on the sealed capsule while it waits…"
+              />
+            </Field>
+            <Field label={`Photos (${doc.photos.length})`}>
+              <PhotoPicker canUpload />
+            </Field>
+            <Field label="Music">
+              <MusicPicker canUpload />
             </Field>
             <Field label="Theme">
               <div className="flex flex-wrap gap-2">
@@ -114,57 +168,7 @@ export function BuilderPanel({
                 })}
               </div>
             </Field>
-          </Section>
-
-          {/* While sealed */}
-          <Section title="While it's sealed">
-            <Field label="Teaser">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.teaser}
-                onChange={(e) => setMeta({ teaser: e.target.value })}
-                placeholder="Shown on the sealed capsule while it waits…"
-              />
-            </Field>
-          </Section>
-
-          {/* The letter */}
-          <Section title="The letter (revealed on unlock)">
-            <Field label="Greeting">
-              <input
-                className={inputCls}
-                value={doc.letter.greeting}
-                onChange={(e) => setLetter({ greeting: e.target.value })}
-                placeholder="Dear you,"
-              />
-            </Field>
-            <Field label="Message">
-              <textarea
-                className={`${inputCls} min-h-[140px] resize-y`}
-                value={doc.letter.body}
-                onChange={(e) => setLetter({ body: e.target.value })}
-                placeholder="Everything you want them to read when it opens…"
-              />
-            </Field>
-            <Field label="Sign-off">
-              <input
-                className={inputCls}
-                value={doc.letter.signoff}
-                onChange={(e) => setLetter({ signoff: e.target.value })}
-                placeholder="Always yours,"
-              />
-            </Field>
-          </Section>
-
-          {/* Photos */}
-          <Section title={`Photos (${doc.photos.length})`}>
-            <PhotoPicker canUpload />
-          </Section>
-
-          {/* Music */}
-          <Section title="Music">
-            <MusicPicker canUpload />
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

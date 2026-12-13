@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 
-import type { BouquetConfig } from "@/features/chocolate-bouquet/config";
 import type { SkyConfig } from "@/features/constellation/config";
 import type { CountdownConfig } from "@/features/countdown/config";
 import type { DeluluMeterConfig } from "@/features/delulu-meter/config";
@@ -15,7 +14,6 @@ import type { FoldedNoteConfig } from "@/features/folded-note/config";
 import type { LoveCalculatorConfig } from "@/features/love-calculator/config";
 import type { CouponBook } from "@/features/love-coupons/config";
 import type { LudoConfig } from "@/features/ludo/config";
-import type { CityDoc } from "@/features/memory-city/lib/city-from-memories";
 import type { JarConfig } from "@/features/memory-jar/config";
 import type { LanternConfig } from "@/features/memory-lantern/config";
 import type { MemoryPagesDoc } from "@/features/memory-pages/types";
@@ -26,7 +24,6 @@ import type { RelationshipCalendarDoc } from "@/features/relationship-calendar/t
 import type { ScrapbookStory } from "@/features/scrapbook/types";
 import type { SnakesConfig } from "@/features/snakes-and-lovers/config";
 import type { PlaqueConfig } from "@/features/spotify-plaque/config";
-import type { StringFrameConfig } from "@/features/string-frame/config";
 import type { ThisOrThatConfig } from "@/features/this-or-that/config";
 import type { TimeCapsuleConfig } from "@/features/time-capsule/config";
 import type { TimelessTreasureConfig } from "@/features/timeless-treasure/config";
@@ -65,21 +62,9 @@ const ConstellationExperience = dynamic(() =>
   ),
 );
 
-const MemoryCityExperience = dynamic(() =>
-  import("@/features/memory-city/components/memory-city-experience").then(
-    (m) => m.MemoryCityExperience,
-  ),
-);
-
 const MemoryLanternExperience = dynamic(() =>
   import("@/features/memory-lantern/components/memory-lantern-experience").then(
     (m) => m.MemoryLanternExperience,
-  ),
-);
-
-const ChocolateBouquetExperience = dynamic(() =>
-  import("@/features/chocolate-bouquet/components/chocolate-bouquet-experience").then(
-    (m) => m.ChocolateBouquetExperience,
   ),
 );
 
@@ -140,12 +125,6 @@ const DeluluMeterExperience = dynamic(() =>
 const SpotifyPlaqueExperience = dynamic(() =>
   import("@/features/spotify-plaque/components/spotify-plaque-experience").then(
     (m) => m.SpotifyPlaqueExperience,
-  ),
-);
-
-const StringFrameExperience = dynamic(() =>
-  import("@/features/string-frame/components/string-frame-experience").then(
-    (m) => m.StringFrameExperience,
   ),
 );
 
@@ -256,23 +235,12 @@ const PUBLIC_VIEWERS: Record<string, PublicRenderer> = {
       creationId={creationId}
     />
   ),
-  "memory-city": (content, assets, token) => (
-    <MemoryCityExperience
-      doc={content as CityDoc}
-      assets={assets}
-      progressKey={token}
-    />
-  ),
   // Facet photos resolve through the creation's `assets` (fileId → URL).
   "memory-lantern": (content, assets) => (
     <MemoryLanternExperience
       config={content as LanternConfig}
       assets={assets}
     />
-  ),
-  // Chocolates carry their own `imageUrl`/`audioUrl`, so no assets indirection.
-  "chocolate-bouquet": (content) => (
-    <ChocolateBouquetExperience config={content as BouquetConfig} />
   ),
   scrapbook: (content) => <BookViewer story={content as ScrapbookStory} />,
   countdown: (content, assets) => (
@@ -302,12 +270,6 @@ const PUBLIC_VIEWERS: Record<string, PublicRenderer> = {
   ),
   "spotify-plaque": (content, assets) => (
     <SpotifyPlaqueExperience config={content as PlaqueConfig} assets={assets} />
-  ),
-  "string-frame": (content, assets) => (
-    <StringFrameExperience
-      config={content as StringFrameConfig}
-      assets={assets}
-    />
   ),
   "timeless-treasure": (content, assets) => (
     <TimelessTreasureExperience

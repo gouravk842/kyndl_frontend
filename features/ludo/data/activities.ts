@@ -9,7 +9,8 @@ import type { ActivityConfig } from "../types";
  *  - spicy : flirty / intimate (couples only)
  */
 export const DEFAULT_ACTIVITIES: ActivityConfig = {
-  enabled: true,
+  // Off until the author opts in — board + names come first.
+  enabled: false,
   intensity: "mixed",
   triggers: {
     star: true,

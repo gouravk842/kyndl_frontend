@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import {
   DIFFICULTY_LABELS,
   DIFFICULTY_ORDER,
@@ -36,8 +37,8 @@ export function BuilderPanel({
 
   const tabs: BuilderTab[] = [
     {
-      key: "arcade",
-      label: "Arcade",
+      key: "game",
+      label: "Game",
       content: (
         <div className="space-y-7">
           {onPreview && (
@@ -50,7 +51,56 @@ export function BuilderPanel({
             </button>
           )}
 
-          <Section title="The arcade">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Face → apology letter. They play the arcade, then unlock your note.
+          </p>
+
+          <Section title="Your face">
+            <p className="-mt-1 text-xs text-[#92786c]">
+              A front-facing selfie becomes the head in the holes.
+            </p>
+            <FacePicker canUpload />
+            {!doc.face && (
+              <p className="text-xs text-[#C75B39]">
+                Add a face before you share — drafts can save without one.
+              </p>
+            )}
+          </Section>
+
+          <Section title="Your apology (end screen)">
+            <p className="-mt-1 text-xs text-[#92786c]">
+              Revealed when the round ends — the real reason they played.
+            </p>
+            <Field label="Heading">
+              <input
+                className={inputCls}
+                value={doc.apology.heading}
+                onChange={(e) => setApology({ heading: e.target.value })}
+                placeholder="I'm sorry"
+              />
+            </Field>
+            <Field label="Letter">
+              <textarea
+                className={`${inputCls} min-h-[140px] resize-y`}
+                value={doc.apology.body}
+                onChange={(e) => setApology({ body: e.target.value })}
+                placeholder="I was wrong. Thank you for playing this with me…"
+              />
+            </Field>
+            <Field label="Make-up ask (optional)">
+              <input
+                className={inputCls}
+                value={doc.apology.ask}
+                onChange={(e) => setApology({ ask: e.target.value })}
+                placeholder="Hug? Coffee? Your call."
+              />
+            </Field>
+          </Section>
+
+          <MoreOptions
+            label="Arcade extras"
+            hint="Title, intro, difficulty, hit quips, heart mole"
+          >
             <Field label="Title">
               <input
                 className={inputCls}
@@ -99,35 +149,15 @@ export function BuilderPanel({
                 })}
               </div>
             </Field>
-          </Section>
-
-          <Section title="Your face">
-            <p className="-mt-1 text-xs text-[#92786c]">
-              A front-facing selfie becomes the head in the holes. Until you
-              upload one, a real stand-in face plays.
-            </p>
-            <FacePicker canUpload />
-            {!doc.face && (
-              <p className="text-xs text-[#C75B39]">
-                Add a face before you share — drafts can save without one.
-              </p>
-            )}
-          </Section>
-
-          <Section title="Hit quips">
-            <p className="-mt-1 text-xs text-[#92786c]">
-              Short lines when they bonk your face (one per line).
-            </p>
-            <textarea
-              className={`${inputCls} min-h-[100px] resize-y`}
-              value={doc.hitQuips.join("\n")}
-              onChange={(e) => setHitQuips(e.target.value.split("\n"))}
-              placeholder={"Ow — deserved!\nOkay okay I'm sorry!"}
-            />
-          </Section>
-
-          <Section title="Don't-hit decoy">
-            <Field label="Label for the heart mole">
+            <Field label="Hit quips (one per line)">
+              <textarea
+                className={`${inputCls} min-h-[100px] resize-y`}
+                value={doc.hitQuips.join("\n")}
+                onChange={(e) => setHitQuips(e.target.value.split("\n"))}
+                placeholder={"Ow — deserved!\nOkay okay I'm sorry!"}
+              />
+            </Field>
+            <Field label="Heart mole label">
               <input
                 className={inputCls}
                 value={doc.sacredLabel}
@@ -136,44 +166,7 @@ export function BuilderPanel({
                 maxLength={80}
               />
             </Field>
-          </Section>
-        </div>
-      ),
-    },
-    {
-      key: "apology",
-      label: "Apology",
-      content: (
-        <div className="space-y-7">
-          <Section title="The letter (end screen)">
-            <p className="-mt-1 text-xs text-[#92786c]">
-              Revealed when the round ends — the real reason they played.
-            </p>
-            <Field label="Heading">
-              <input
-                className={inputCls}
-                value={doc.apology.heading}
-                onChange={(e) => setApology({ heading: e.target.value })}
-                placeholder="I'm sorry"
-              />
-            </Field>
-            <Field label="Letter">
-              <textarea
-                className={`${inputCls} min-h-[140px] resize-y`}
-                value={doc.apology.body}
-                onChange={(e) => setApology({ body: e.target.value })}
-                placeholder="I was wrong. Thank you for playing this with me…"
-              />
-            </Field>
-            <Field label="Make-up ask (optional)">
-              <input
-                className={inputCls}
-                value={doc.apology.ask}
-                onChange={(e) => setApology({ ask: e.target.value })}
-                placeholder="Hug? Coffee? Your call."
-              />
-            </Field>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

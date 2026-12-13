@@ -16,6 +16,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { ConstellationSync } from "@/hooks/use-constellation-sync";
 import { fileService } from "@/services/files/file.service";
 
@@ -63,10 +64,11 @@ export function BuilderPanel({
 
   const tabs: BuilderTab[] = [
     {
-      key: "sky",
-      label: "Sky",
+      key: "stars",
+      label: "Stars",
+      badge: stars.length,
       content: (
-        <div className="space-y-7">
+        <div className="space-y-3">
           <button
             type="button"
             onClick={onPreview}
@@ -75,8 +77,49 @@ export function BuilderPanel({
             <Sparkles className="size-3.5" /> Preview the sky
           </button>
 
-          {/* Sky meta */}
-          <Section title="The sky">
+          <p className="text-xs leading-relaxed text-[#8b93b8]">
+            Each star is a memory. Add a few, drag them in the sky, then Save
+            &amp; send.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setEditor({ star: null })}
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#e8ecf4] px-4 py-2 text-sm font-semibold text-[#0a0c12] transition-colors hover:bg-white"
+          >
+            <Plus className="size-4" /> Add a memory star
+          </button>
+
+          {stars.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-[#2a3458] px-3 py-6 text-center text-sm text-[#8b93b8]">
+              No stars yet — add your first memory.
+            </p>
+          ) : (
+            <ul className="space-y-1.5">
+              {stars.map((star) => (
+                <li key={star.id}>
+                  <StarRow
+                    star={star}
+                    active={star.id === selectedId}
+                    onEdit={() => {
+                      selectStar(star.id);
+                      setEditor({ star });
+                    }}
+                    onRemove={() => removeStar(star.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: "sky",
+      label: "Look",
+      content: (
+        <div className="space-y-7">
+          <Section title="Who it's for">
             <Field label="For (recipient)">
               <input
                 className={inputCls}
@@ -101,6 +144,13 @@ export function BuilderPanel({
                 placeholder="tap a star to open a memory"
               />
             </Field>
+          </Section>
+
+          <MoreOptions
+            tone="night"
+            label="Look & extras"
+            hint="Ground, mood, song, finale shape, closing lines"
+          >
             <Field label="The ground">
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -166,29 +216,7 @@ export function BuilderPanel({
                 ))}
               </div>
             </Field>
-            <Field label="A wish, if they catch a shooting star">
-              <textarea
-                className={`${inputCls} min-h-[72px] resize-y`}
-                value={doc.wish?.message ?? ""}
-                onChange={(e) => setWish(e.target.value)}
-                placeholder="Leave blank for no hidden wish"
-              />
-            </Field>
-            <Field label="Message when every star is read">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.allStarsOpenedMessage}
-                onChange={(e) =>
-                  setMeta({ allStarsOpenedMessage: e.target.value })
-                }
-                placeholder="A closing line shown once all the stars are open…"
-              />
-            </Field>
-          </Section>
-
-          {/* Finale */}
-          <Section title="The finale shape">
-            <Field label="Shape that ignites at the end">
+            <Field label="Finale shape (lights up at the end)">
               <select
                 className={inputCls}
                 value={glyph}
@@ -217,51 +245,25 @@ export function BuilderPanel({
                 />
               </Field>
             )}
-          </Section>
-        </div>
-      ),
-    },
-    {
-      key: "stars",
-      label: "Stars",
-      badge: stars.length,
-      content: (
-        <div className="space-y-3">
-          <button
-            type="button"
-            onClick={() => setEditor({ star: null })}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#e8ecf4] px-4 py-2 text-sm font-semibold text-[#0a0c12] transition-colors hover:bg-white"
-          >
-            <Plus className="size-4" /> Add star
-          </button>
-
-          <p className="text-xs leading-relaxed text-[#8b93b8]">
-            Drag a star anywhere in the sky. New memories join the nearest
-            neighbour on their own. Rearrange only suggests a loose scatter —
-            the next drag is kept.
-          </p>
-
-          {stars.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-[#2a3458] px-3 py-6 text-center text-sm text-[#8b93b8]">
-              No stars yet — add your first memory.
-            </p>
-          ) : (
-            <ul className="space-y-1.5">
-              {stars.map((star) => (
-                <li key={star.id}>
-                  <StarRow
-                    star={star}
-                    active={star.id === selectedId}
-                    onEdit={() => {
-                      selectStar(star.id);
-                      setEditor({ star });
-                    }}
-                    onRemove={() => removeStar(star.id)}
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
+            <Field label="A wish, if they catch a shooting star">
+              <textarea
+                className={`${inputCls} min-h-[72px] resize-y`}
+                value={doc.wish?.message ?? ""}
+                onChange={(e) => setWish(e.target.value)}
+                placeholder="Leave blank for no hidden wish"
+              />
+            </Field>
+            <Field label="Message when every star is read">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.allStarsOpenedMessage}
+                onChange={(e) =>
+                  setMeta({ allStarsOpenedMessage: e.target.value })
+                }
+                placeholder="A closing line shown once all the stars are open…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },
@@ -273,6 +275,7 @@ export function BuilderPanel({
         title="Customize your sky"
         sync={sync}
         tabs={tabs}
+        defaultTab="stars"
         className={className}
       />
       {editor && (

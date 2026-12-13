@@ -10,6 +10,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { SnakesAndLoversSync } from "@/hooks/use-snakes-and-lovers-sync";
 
 import {
@@ -56,8 +57,12 @@ export function BuilderPanel({
               <Eye className="size-3.5" /> Preview
             </button>
           )}
-          {/* Game settings */}
-          <Section title="The game">
+          <p className="-mt-2 text-xs text-white/45">
+            They roll and land on dares. Fill empty squares from the bank, or
+            tap any square to rewrite it. Ladders heat up; snakes tease back.
+          </p>
+
+          <Section title="Who it's for">
             <Field label="For (recipient)">
               <input
                 className={inputCls}
@@ -66,29 +71,11 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
-            <Field label="Game title">
-              <input
-                className={inputCls}
-                value={doc.gameTitle}
-                onChange={(e) => setMeta({ gameTitle: e.target.value })}
-                placeholder="Snakes & Lovers"
-              />
-            </Field>
-            <Field label="Cover message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown on the table, before the first roll…"
-              />
-            </Field>
           </Section>
 
-          {/* The track */}
           <Section title="The board (100 squares)">
             <p className="-mt-1 text-xs text-white/40">
-              Tap any square to reword its dare and set its heat. 🪜 ladders
-              rush you hotter, 🐍 snakes tease you back, and 100 is the finale.
+              Tap a square to edit. 100 is the finale.
             </p>
             <button
               type="button"
@@ -119,6 +106,25 @@ export function BuilderPanel({
               })}
             </div>
           </Section>
+
+          <MoreOptions tone="night" label="Game title & cover">
+            <Field label="Game title">
+              <input
+                className={inputCls}
+                value={doc.gameTitle}
+                onChange={(e) => setMeta({ gameTitle: e.target.value })}
+                placeholder="Snakes & Lovers"
+              />
+            </Field>
+            <Field label="Cover message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown on the table, before the first roll…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import {
   DEFAULT_MATERIAL,
   dwellSeconds,
@@ -42,26 +43,12 @@ export function BuilderPanel({
       badge: doc.panes.length,
       content: (
         <div className="space-y-7">
-          <Section title="The evening">
-            <Field label="Title (shown above the stage)">
-              <input
-                className={inputCls}
-                value={doc.title}
-                maxLength={120}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="In this light"
-              />
-            </Field>
-            <Field label="Subtitle (a small line under the title)">
-              <input
-                className={inputCls}
-                value={doc.subtitle}
-                maxLength={200}
-                onChange={(e) => setMeta({ subtitle: e.target.value })}
-                placeholder="one memory takes the stage"
-              />
-            </Field>
-            <Field label="For (name, spoken before the first memory)">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Add photo moments first — light, ambience, and finale are optional.
+          </p>
+
+          <Section title="Who it's for">
+            <Field label="For (spoken before the first memory)">
               <input
                 className={inputCls}
                 value={doc.recipientName}
@@ -70,13 +57,34 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={doc.title}
+                maxLength={120}
+                onChange={(e) => setMeta({ title: e.target.value })}
+                placeholder="In this light"
+              />
+            </Field>
           </Section>
 
           <Section title={`Moments (${doc.panes.length})`}>
             <MomentsPicker canUpload />
           </Section>
 
-          <Section title="The light">
+          <MoreOptions
+            label="Light, ambience & finale"
+            hint="Stage colour, autoplay, anniversary flare, closing words"
+          >
+            <Field label="Subtitle">
+              <input
+                className={inputCls}
+                value={doc.subtitle}
+                maxLength={200}
+                onChange={(e) => setMeta({ subtitle: e.target.value })}
+                placeholder="one memory takes the stage"
+              />
+            </Field>
             <Field label="Stage light">
               <ColorRow
                 value={material.coreColor}
@@ -97,9 +105,6 @@ export function BuilderPanel({
                 <option value="12">Every 12 seconds</option>
               </select>
             </Field>
-          </Section>
-
-          <Section title="Ambience">
             <label className="flex items-center gap-2.5 text-sm text-[#3a2a25]">
               <input
                 type="checkbox"
@@ -119,10 +124,7 @@ export function BuilderPanel({
                 onChange={(e) => setAmbience({ anniversary: e.target.value })}
               />
             </Field>
-          </Section>
-
-          <Section title="Finale">
-            <Field label="Heading (spoken over the last memory)">
+            <Field label="Finale heading">
               <input
                 className={inputCls}
                 value={doc.finale?.heading ?? ""}
@@ -131,7 +133,7 @@ export function BuilderPanel({
                 placeholder="The lights stay with you"
               />
             </Field>
-            <Field label="Message (a longer note can scroll on the stage)">
+            <Field label="Finale message">
               <textarea
                 className={`${inputCls} min-h-[90px] resize-y`}
                 value={doc.finale?.body ?? ""}
@@ -140,7 +142,7 @@ export function BuilderPanel({
                 placeholder="Every one of them."
               />
             </Field>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

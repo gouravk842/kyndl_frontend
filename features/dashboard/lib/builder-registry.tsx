@@ -55,19 +55,9 @@ const BUILDERS: Record<string, ComponentType> = {
       (m) => ({ default: m.ConstellationBuilder }),
     ),
   ),
-  "memory-city": lazyBuilder(() =>
-    import("@/features/memory-city/components/builder/memory-city-builder").then(
-      (m) => ({ default: m.MemoryCityBuilder }),
-    ),
-  ),
   "memory-lantern": lazyBuilder(() =>
     import("@/features/memory-lantern/components/builder/memory-lantern-builder").then(
       (m) => ({ default: m.MemoryLanternBuilder }),
-    ),
-  ),
-  "chocolate-bouquet": lazyBuilder(() =>
-    import("@/features/chocolate-bouquet/components/builder/chocolate-bouquet-builder").then(
-      (m) => ({ default: m.ChocolateBouquetBuilder }),
     ),
   ),
   ludo: lazyBuilder(() =>
@@ -162,11 +152,6 @@ const BUILDERS: Record<string, ComponentType> = {
   "spotify-plaque": lazyBuilder(() =>
     import("@/features/spotify-plaque/components/builder/spotify-plaque-builder").then(
       (m) => ({ default: m.SpotifyPlaqueBuilder }),
-    ),
-  ),
-  "string-frame": lazyBuilder(() =>
-    import("@/features/string-frame/components/builder/string-frame-builder").then(
-      (m) => ({ default: m.StringFrameBuilder }),
     ),
   ),
   "timeless-treasure": lazyBuilder(() =>

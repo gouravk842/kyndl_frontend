@@ -4,6 +4,7 @@ import { ImagePlus, Loader2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import { stampGateHashes } from "@/features/unlocks/answer-hash";
 import { useAuth } from "@/hooks/use-auth";
 import { fileService } from "@/services/files/file.service";
@@ -319,9 +320,9 @@ export function StarFormModal({
   // wait on, so it's an optional third step.
   const steps: { key: "basics" | "gate" | "trail"; title: string }[] = [
     { key: "basics", title: "The memory" },
-    { key: "gate", title: "How it opens" },
+    { key: "gate", title: "Lock (optional)" },
     ...(otherStars.length > 0
-      ? [{ key: "trail" as const, title: "Open after" }]
+      ? [{ key: "trail" as const, title: "Open after (optional)" }]
       : []),
   ];
   const [step, setStep] = useState(0);
@@ -425,26 +426,6 @@ export function StarFormModal({
                   Whispered when someone passes this star. It does not move it.
                 </span>
               </Field>
-              <Field label="Caption (a few words)">
-                <input
-                  className={inputCls}
-                  value={form.date}
-                  onChange={(e) => patch({ date: e.target.value })}
-                  placeholder="that first spring"
-                />
-              </Field>
-              <Field label="Stretch name (optional)">
-                <input
-                  className={inputCls}
-                  value={form.stretch}
-                  onChange={(e) => patch({ stretch: e.target.value })}
-                  placeholder="the trip"
-                  maxLength={40}
-                />
-                <span className="mt-1 block text-xs leading-relaxed text-[#92786c]">
-                  Whispered when someone is near this stretch of the sky.
-                </span>
-              </Field>
               <ImageUploadField
                 label="Photo (optional)"
                 image={form.starImage}
@@ -466,19 +447,46 @@ export function StarFormModal({
                   placeholder="Write the moment this star holds… line breaks are kept."
                 />
               </Field>
-              <Field label="Size">
-                <select
-                  className={inputCls}
-                  value={form.size}
-                  onChange={(e) => patch({ size: e.target.value as StarSize })}
-                >
-                  {STAR_SIZES.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              <MoreOptions
+                label="Caption & size"
+                hint="Optional words near the star, and how bright it looks"
+              >
+                <Field label="Caption (a few words)">
+                  <input
+                    className={inputCls}
+                    value={form.date}
+                    onChange={(e) => patch({ date: e.target.value })}
+                    placeholder="that first spring"
+                  />
+                </Field>
+                <Field label="Stretch name">
+                  <input
+                    className={inputCls}
+                    value={form.stretch}
+                    onChange={(e) => patch({ stretch: e.target.value })}
+                    placeholder="the trip"
+                    maxLength={40}
+                  />
+                  <span className="mt-1 block text-xs leading-relaxed text-[#92786c]">
+                    Whispered when someone is near this stretch of the sky.
+                  </span>
+                </Field>
+                <Field label="Size">
+                  <select
+                    className={inputCls}
+                    value={form.size}
+                    onChange={(e) =>
+                      patch({ size: e.target.value as StarSize })
+                    }
+                  >
+                    {STAR_SIZES.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </MoreOptions>
               {form.author || authorName ? (
                 <p className="text-xs text-[#92786c]">
                   Signed as{" "}
@@ -684,13 +692,35 @@ export function StarFormModal({
           >
             {idx === 0 ? "Cancel" : "Back"}
           </button>
-          <button
-            type="button"
-            onClick={goNext}
-            className="rounded-full bg-[#ff7a59] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#f2596f]"
-          >
-            {isLast ? (star ? "Save changes" : "Add star") : "Continue"}
-          </button>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {idx === 0 && steps.length > 1 ? (
+              <button
+                type="button"
+                onClick={goNext}
+                className="rounded-full px-3 py-2 text-sm font-medium text-[#7a6258] hover:bg-[#fbeee6]"
+              >
+                Add a lock…
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => {
+                if (idx === 0 || isLast) {
+                  if (!validateStep()) return;
+                  onSave();
+                  return;
+                }
+                goNext();
+              }}
+              className="rounded-full bg-[#ff7a59] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#f2596f]"
+            >
+              {idx === 0 || isLast
+                ? star
+                  ? "Save star"
+                  : "Add star"
+                : "Continue"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

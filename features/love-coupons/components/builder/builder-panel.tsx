@@ -12,6 +12,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { LoveCouponsSync } from "@/hooks/use-love-coupons-sync";
 
 import { type Coupon, HEAT_META } from "../../config";
@@ -66,8 +67,13 @@ export function BuilderPanel({
             </div>
           )}
 
-          <Section title="The booklet">
-            <Field label="Their name (who you're sending it to)">
+          <p className="-mt-2 text-xs text-white/45">
+            They redeem coupons one by one. Add a few promises (3+ feels like a
+            booklet).
+          </p>
+
+          <Section title="Who it's for">
+            <Field label="Their name">
               <input
                 className={inputCls}
                 value={doc.recipientName}
@@ -75,28 +81,12 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
-            <Field label="Your name (shown to them)">
+            <Field label="Your name">
               <input
                 className={inputCls}
                 value={doc.ownerName}
                 onChange={(e) => setMeta({ ownerName: e.target.value })}
                 placeholder="me"
-              />
-            </Field>
-            <Field label="Title">
-              <input
-                className={inputCls}
-                value={doc.title}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="Your coupon book"
-              />
-            </Field>
-            <Field label="Intro message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown at the top of the booklet…"
               />
             </Field>
           </Section>
@@ -122,6 +112,11 @@ export function BuilderPanel({
               </span>
             }
           >
+            {coupons.length > 0 && coupons.length < 3 ? (
+              <p className="mb-2 text-xs text-[#ff8fae]/90">
+                Tip: a couple more coupons makes the booklet feel fuller.
+              </p>
+            ) : null}
             <ul className="space-y-1.5">
               {coupons.map((c, i) => (
                 <li key={c.id}>
@@ -138,15 +133,34 @@ export function BuilderPanel({
               ))}
               {coupons.length === 0 && (
                 <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
-                  No coupons yet — tap{" "}
+                  Pull from the bank or tap{" "}
                   <span className="font-semibold text-[#ff8fae]">
                     Add coupon
-                  </span>{" "}
-                  to write the first one.
+                  </span>
+                  .
                 </li>
               )}
             </ul>
           </Section>
+
+          <MoreOptions tone="night" label="Booklet title & intro">
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={doc.title}
+                onChange={(e) => setMeta({ title: e.target.value })}
+                placeholder="Your coupon book"
+              />
+            </Field>
+            <Field label="Intro message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown at the top of the booklet…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

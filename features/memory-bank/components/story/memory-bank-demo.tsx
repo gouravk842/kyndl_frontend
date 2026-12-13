@@ -4,7 +4,6 @@ import {
   BookOpen,
   Calendar,
   Film,
-  Frame,
   type LucideIcon,
   MapPin,
   ScrollText,
@@ -130,14 +129,6 @@ const FEATURES: {
     ink: "#C24B32",
   },
   {
-    id: "string-frame",
-    label: "String Frame",
-    blurb: "Photos pinned on a string. Days without a photo stay in the bank.",
-    icon: Frame,
-    wash: "#F3D7B0",
-    ink: "#8A5A22",
-  },
-  {
     id: "timeless-treasure",
     label: "Timeless Treasure",
     blurb: "A film strip. Only memories with a photo become frames.",
@@ -240,8 +231,7 @@ function Preview({ id }: { id: string }) {
   if (id === "memory-jar") return <Jar />;
   if (id === "our-places") return <Places />;
   if (id === "relationship-calendar") return <Dates />;
-  if (id === "string-frame" || id === "timeless-treasure")
-    return <Photos id={id} />;
+  if (id === "timeless-treasure") return <Photos id={id} />;
   return <Pages />;
 }
 

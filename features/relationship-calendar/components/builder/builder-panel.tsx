@@ -6,6 +6,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { RelationshipCalendarSync } from "@/hooks/use-relationship-calendar-sync";
 
 import type { MemoryPrompt } from "../../config";
@@ -57,7 +58,61 @@ export function BuilderPanel({
             </div>
           )}
 
-          <Section title="The calendar">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Click a day on the calendar or add a memory — title and week start
+            can wait.
+          </p>
+
+          <Section
+            title={`Memories (${doc.events.length})`}
+            action={
+              <button
+                type="button"
+                onClick={() => onAdd()}
+                className="inline-flex items-center gap-1 rounded-full bg-[#ff7a59] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#f2596f]"
+              >
+                <Plus className="size-3.5" /> Add
+              </button>
+            }
+          >
+            <ul className="space-y-1.5">
+              {sorted.map((ev) => {
+                const mine = canEditEvent(ev);
+                return (
+                  <li key={ev.id}>
+                    <MemoryRow
+                      event={ev}
+                      active={ev.id === selectedId}
+                      locked={!mine}
+                      onSelect={() => {
+                        selectEvent(ev.id);
+                        if (mine) onEdit(ev);
+                      }}
+                      onRemove={() => removeEvent(ev.id)}
+                    />
+                  </li>
+                );
+              })}
+              {sorted.length === 0 && (
+                <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-6 text-center text-sm text-[#92786c]">
+                  No memories yet — pick an idea below, or click a day on the
+                  calendar.
+                </li>
+              )}
+            </ul>
+          </Section>
+
+          <Section title="Ideas to start">
+            <p className="-mt-1 text-xs text-[#92786c]">
+              Tap one — we fill the title; you pick the date and write the note.
+            </p>
+            <PromptIdeas onPick={onPrompt} compact={doc.events.length > 0} />
+          </Section>
+
+          <MoreOptions
+            label="Calendar details"
+            hint="Title, names, together-since, week start"
+          >
             <Field label="Title">
               <input
                 className={inputCls}
@@ -123,53 +178,7 @@ export function BuilderPanel({
                 ))}
               </div>
             </Field>
-          </Section>
-
-          <Section
-            title={`Memories (${doc.events.length})`}
-            action={
-              <button
-                type="button"
-                onClick={() => onAdd()}
-                className="inline-flex items-center gap-1 rounded-full bg-[#ff7a59] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#f2596f]"
-              >
-                <Plus className="size-3.5" /> Add
-              </button>
-            }
-          >
-            <ul className="space-y-1.5">
-              {sorted.map((ev) => {
-                const mine = canEditEvent(ev);
-                return (
-                  <li key={ev.id}>
-                    <MemoryRow
-                      event={ev}
-                      active={ev.id === selectedId}
-                      locked={!mine}
-                      onSelect={() => {
-                        selectEvent(ev.id);
-                        if (mine) onEdit(ev);
-                      }}
-                      onRemove={() => removeEvent(ev.id)}
-                    />
-                  </li>
-                );
-              })}
-              {sorted.length === 0 && (
-                <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-6 text-center text-sm text-[#92786c]">
-                  No memories yet — pick an idea below, or click a day on the
-                  calendar.
-                </li>
-              )}
-            </ul>
-          </Section>
-
-          <Section title="Ideas to start">
-            <p className="-mt-1 text-xs text-[#92786c]">
-              Tap one — we fill the title; you pick the date and write the note.
-            </p>
-            <PromptIdeas onPick={onPrompt} compact={doc.events.length > 0} />
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

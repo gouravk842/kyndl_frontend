@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { LudoSync } from "@/hooks/use-ludo-sync";
 
 import {
@@ -39,6 +40,7 @@ export function BuilderPanel({
   const toggleTrigger = useBuilderStore((s) => s.toggleTrigger);
   const setDeck = useBuilderStore((s) => s.setDeck);
   const [bankOpen, setBankOpen] = useState(false);
+  const [customizeCards, setCustomizeCards] = useState(false);
 
   const players = doc.players;
   const count = players.length;
@@ -60,6 +62,11 @@ export function BuilderPanel({
             </button>
           )}
 
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Name the players, pick colours, then Save &amp; send. Couple cards
+            are optional.
+          </p>
+
           {/* The board */}
           <Section title="The board">
             <Field label="Title">
@@ -70,14 +77,16 @@ export function BuilderPanel({
                 placeholder="Ludo for Two"
               />
             </Field>
-            <Field label="Intro (shown above the board)">
-              <textarea
-                className={`${inputCls} min-h-[70px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Our board, our rules…"
-              />
-            </Field>
+            <MoreOptions label="Intro line" hint="Shown above the board">
+              <Field label="Intro">
+                <textarea
+                  className={`${inputCls} min-h-[70px] resize-y`}
+                  value={doc.intro}
+                  onChange={(e) => setMeta({ intro: e.target.value })}
+                  placeholder="Our board, our rules…"
+                />
+              </Field>
+            </MoreOptions>
           </Section>
 
           {/* Players */}
@@ -164,9 +173,9 @@ export function BuilderPanel({
             </div>
           </Section>
 
-          {/* Couple activities */}
+          {/* Couple activities — opt-in */}
           <Section
-            title="Couple activities"
+            title="Couple cards"
             action={
               <Toggle
                 on={activities.enabled}
@@ -175,46 +184,11 @@ export function BuilderPanel({
             }
           >
             <p className="-mt-1 text-xs text-[#92786c]">
-              Draw a card when special moments happen on the board.
+              Optional — draw a prompt when something fun happens on the board.
             </p>
 
             {activities.enabled && (
               <div className="space-y-4">
-                {/* triggers */}
-                <div className="grid grid-cols-2 gap-2">
-                  {(Object.keys(TRIGGER_LABELS) as ActivityTrigger[]).map(
-                    (t) => {
-                      const meta = TRIGGER_LABELS[t];
-                      const on = activities.triggers[t];
-                      return (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => toggleTrigger(t)}
-                          className={`flex items-start gap-2 rounded-2xl border p-2.5 text-left transition-colors ${
-                            on
-                              ? "border-[#ff7a59]/45 bg-[#fff6f1]"
-                              : "border-[#f0e2d5] bg-white opacity-70"
-                          }`}
-                        >
-                          <span className="text-lg leading-none">
-                            {meta.emoji}
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-medium text-[#3a2a25]">
-                              {meta.title}
-                            </span>
-                            <span className="block text-[11px] leading-tight text-[#92786c]">
-                              {meta.hint}
-                            </span>
-                          </span>
-                        </button>
-                      );
-                    },
-                  )}
-                </div>
-
-                {/* intensity */}
                 <div>
                   <p className="mb-1.5 text-xs font-medium tracking-wide text-[#92786c] uppercase">
                     Card mood
@@ -243,44 +217,90 @@ export function BuilderPanel({
                   </div>
                 </div>
 
-                {/* deck editing */}
-                <div className="space-y-3 rounded-2xl border border-[#f0e2d5] bg-[#fffdfb] p-3">
-                  <p className="text-sm font-medium text-[#3a2a25]">
-                    ✏️ Edit the cards{" "}
-                    <span className="text-xs text-[#92786c]">
-                      (one per line)
-                    </span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setBankOpen(true)}
-                    className="rounded-full border border-[#f2dace] bg-white px-3 py-1.5 text-xs font-semibold text-[#7a6258] hover:border-[#ff7a59]/50"
-                  >
-                    Add from the bank
-                  </button>
-                  {(["sweet", "fun", "spicy"] as ActivityIntensity[]).map(
-                    (key) => (
-                      <div key={key}>
-                        <label className="mb-1 block text-xs font-medium text-[#92786c]">
-                          {INTENSITY_LABELS[key].emoji}{" "}
-                          {INTENSITY_LABELS[key].label} deck
-                        </label>
-                        <textarea
-                          value={activities.decks[key].join("\n")}
-                          onChange={(e) =>
-                            setDeck(key, e.target.value.split("\n"))
-                          }
-                          rows={4}
-                          className="w-full resize-y rounded-xl border border-[#f1e0d2] bg-white px-3 py-2 text-sm text-[#3a2a25] outline-none focus:border-[#ff7a59]"
-                          placeholder={
-                            DEFAULT_ACTIVITIES.decks[key][0] ??
-                            "One card per line…"
-                          }
-                        />
-                      </div>
-                    ),
-                  )}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setCustomizeCards((v) => !v)}
+                  className="text-xs font-semibold text-[#c75b39] hover:underline"
+                >
+                  {customizeCards
+                    ? "Hide card customisation"
+                    : "Customise when cards draw & edit decks"}
+                </button>
+
+                {customizeCards ? (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-2">
+                      {(Object.keys(TRIGGER_LABELS) as ActivityTrigger[]).map(
+                        (t) => {
+                          const meta = TRIGGER_LABELS[t];
+                          const on = activities.triggers[t];
+                          return (
+                            <button
+                              key={t}
+                              type="button"
+                              onClick={() => toggleTrigger(t)}
+                              className={`flex items-start gap-2 rounded-2xl border p-2.5 text-left transition-colors ${
+                                on
+                                  ? "border-[#ff7a59]/45 bg-[#fff6f1]"
+                                  : "border-[#f0e2d5] bg-white opacity-70"
+                              }`}
+                            >
+                              <span className="text-lg leading-none">
+                                {meta.emoji}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-sm font-medium text-[#3a2a25]">
+                                  {meta.title}
+                                </span>
+                                <span className="block text-[11px] leading-tight text-[#92786c]">
+                                  {meta.hint}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        },
+                      )}
+                    </div>
+
+                    <div className="space-y-3 rounded-2xl border border-[#f0e2d5] bg-[#fffdfb] p-3">
+                      <p className="text-sm font-medium text-[#3a2a25]">
+                        Edit the cards{" "}
+                        <span className="text-xs text-[#92786c]">
+                          (one per line)
+                        </span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setBankOpen(true)}
+                        className="rounded-full border border-[#f2dace] bg-white px-3 py-1.5 text-xs font-semibold text-[#7a6258] hover:border-[#ff7a59]/50"
+                      >
+                        Add from the bank
+                      </button>
+                      {(["sweet", "fun", "spicy"] as ActivityIntensity[]).map(
+                        (key) => (
+                          <div key={key}>
+                            <label className="mb-1 block text-xs font-medium text-[#92786c]">
+                              {INTENSITY_LABELS[key].emoji}{" "}
+                              {INTENSITY_LABELS[key].label} deck
+                            </label>
+                            <textarea
+                              value={activities.decks[key].join("\n")}
+                              onChange={(e) =>
+                                setDeck(key, e.target.value.split("\n"))
+                              }
+                              rows={4}
+                              className="w-full resize-y rounded-xl border border-[#f1e0d2] bg-white px-3 py-2 text-sm text-[#3a2a25] outline-none focus:border-[#ff7a59]"
+                              placeholder={
+                                DEFAULT_ACTIVITIES.decks[key][0] ??
+                                "One card per line…"
+                              }
+                            />
+                          </div>
+                        ),
+                      )}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             )}
           </Section>

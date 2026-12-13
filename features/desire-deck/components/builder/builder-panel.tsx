@@ -10,6 +10,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { DesireDeckSync } from "@/hooks/use-desire-deck-sync";
 
 import { type DeckCard, HEAT_META } from "../../config";
@@ -58,8 +59,12 @@ export function BuilderPanel({
             </button>
           )}
 
-          {/* Deck settings */}
-          <Section title="The deck">
+          <p className="-mt-2 text-xs text-white/45">
+            They draw one card at a time. Add a few prompts (3+ feels like a
+            real deck).
+          </p>
+
+          <Section title="Who it's for">
             <Field label="For (recipient)">
               <input
                 className={inputCls}
@@ -68,6 +73,59 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
+          </Section>
+
+          <Section
+            title={`Cards (${cards.length})`}
+            action={
+              <span className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setBankOpen(true)}
+                  className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white/80 hover:bg-white/10"
+                >
+                  From the bank
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForm({ card: null })}
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#c81d4e] px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.04]"
+                >
+                  <Plus className="size-3.5" /> Add card
+                </button>
+              </span>
+            }
+          >
+            {cards.length > 0 && cards.length < 3 ? (
+              <p className="mb-2 text-xs text-[#ff8fae]/90">
+                Tip: a couple more cards makes the draw feel richer.
+              </p>
+            ) : null}
+            <ul className="space-y-1.5">
+              {cards.map((c, i) => (
+                <li key={c.id}>
+                  <CardRow
+                    card={c}
+                    isFirst={i === 0}
+                    isLast={i === cards.length - 1}
+                    onEdit={() => setForm({ card: c })}
+                    onUp={() => moveCard(c.id, -1)}
+                    onDown={() => moveCard(c.id, 1)}
+                    onRemove={() => removeCard(c.id)}
+                  />
+                </li>
+              ))}
+              {cards.length === 0 && (
+                <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
+                  Pull from the bank or tap{" "}
+                  <span className="font-semibold text-[#ff8fae]">Add card</span>
+                  .
+                </li>
+              )}
+            </ul>
+          </Section>
+
+          <MoreOptions tone="night" label="Deck title & cover copy">
             <Field label="Deck title">
               <input
                 className={inputCls}
@@ -92,53 +150,7 @@ export function BuilderPanel({
                 placeholder="Shown once every card has been drawn…"
               />
             </Field>
-          </Section>
-
-          {/* Cards list */}
-          <Section
-            title={`Cards (${cards.length})`}
-            action={
-              <span className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setBankOpen(true)}
-                  className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white/80 hover:bg-white/10"
-                >
-                  From the bank
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setForm({ card: null })}
-                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#c81d4e] px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.04]"
-                >
-                  <Plus className="size-3.5" /> Add card
-                </button>
-              </span>
-            }
-          >
-            <ul className="space-y-1.5">
-              {cards.map((c, i) => (
-                <li key={c.id}>
-                  <CardRow
-                    card={c}
-                    isFirst={i === 0}
-                    isLast={i === cards.length - 1}
-                    onEdit={() => setForm({ card: c })}
-                    onUp={() => moveCard(c.id, -1)}
-                    onDown={() => moveCard(c.id, 1)}
-                    onRemove={() => removeCard(c.id)}
-                  />
-                </li>
-              ))}
-              {cards.length === 0 && (
-                <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
-                  No cards yet — tap{" "}
-                  <span className="font-semibold text-[#ff8fae]">Add card</span>{" "}
-                  to deal your first one.
-                </li>
-              )}
-            </ul>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

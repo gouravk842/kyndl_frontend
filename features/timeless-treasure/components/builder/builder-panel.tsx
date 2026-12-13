@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import {
   sceneFor,
   THEME_ORDER,
@@ -38,8 +39,12 @@ export function BuilderPanel({
       label: "Album",
       content: (
         <div className="space-y-7">
-          {/* The album cover */}
-          <Section title="The album">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Names, a short note, then photos — leather finish and music are
+            optional.
+          </p>
+
+          <Section title="Who it's for">
             <Field label="For (recipient's name)">
               <input
                 className={inputCls}
@@ -56,6 +61,56 @@ export function BuilderPanel({
                 maxLength={60}
                 onChange={(e) => setMeta({ senderName: e.target.value })}
                 placeholder="Kabir"
+              />
+            </Field>
+          </Section>
+
+          <Section title="Opening note">
+            <Field label="Your message">
+              <textarea
+                className={`${inputCls} min-h-[140px] resize-y`}
+                value={doc.letter.body}
+                onChange={(e) => setLetter({ body: e.target.value })}
+                placeholder="The note they open on, before the photos…"
+              />
+            </Field>
+            <MoreOptions label="Note heading">
+              <Field label="Heading">
+                <input
+                  className={inputCls}
+                  value={doc.letter.heading}
+                  maxLength={200}
+                  onChange={(e) => setLetter({ heading: e.target.value })}
+                  placeholder="For you"
+                />
+              </Field>
+            </MoreOptions>
+          </Section>
+
+          <Section title={`The memories (${doc.frames.length})`}>
+            <FramesPicker canUpload />
+          </Section>
+
+          <MoreOptions
+            label="Dedication, look & music"
+            hint="Last card, leather finish, looping track"
+          >
+            <Field label="Dedication line">
+              <input
+                className={inputCls}
+                value={doc.tag.title}
+                maxLength={80}
+                onChange={(e) => setTag({ title: e.target.value })}
+                placeholder="Made of Happy Memories"
+              />
+            </Field>
+            <Field label="Occasion">
+              <input
+                className={inputCls}
+                value={doc.tag.occasion}
+                maxLength={120}
+                onChange={(e) => setTag({ occasion: e.target.value })}
+                placeholder="Our first year · 2024"
               />
             </Field>
             <Field label="Leather & finish">
@@ -80,7 +135,6 @@ export function BuilderPanel({
                       style={{ background: s.leather }}
                       title={t.name}
                     >
-                      {/* a dab of foil, as embossed on the real cover */}
                       <span
                         aria-hidden
                         className="block size-3 rounded-full"
@@ -94,62 +148,10 @@ export function BuilderPanel({
                 })}
               </div>
             </Field>
-          </Section>
-
-          {/* The opening note — the first card */}
-          <Section title="Opening note · the first card">
-            <Field label="Heading">
-              <input
-                className={inputCls}
-                value={doc.letter.heading}
-                maxLength={200}
-                onChange={(e) => setLetter({ heading: e.target.value })}
-                placeholder="For you"
-              />
-            </Field>
-            <Field label="Your message">
-              <textarea
-                className={`${inputCls} min-h-[140px] resize-y`}
-                value={doc.letter.body}
-                onChange={(e) => setLetter({ body: e.target.value })}
-                placeholder="The note they open on, before the photos…"
-              />
-            </Field>
-          </Section>
-
-          {/* The memories */}
-          <Section title={`The memories (${doc.frames.length})`}>
-            <FramesPicker canUpload />
-          </Section>
-
-          {/* The dedication — the last card */}
-          <Section title="Dedication · the last card">
-            <Field label="Dedication line">
-              <input
-                className={inputCls}
-                value={doc.tag.title}
-                maxLength={80}
-                onChange={(e) => setTag({ title: e.target.value })}
-                placeholder="Made of Happy Memories"
-              />
-            </Field>
-            <Field label="Occasion (small line under it)">
-              <input
-                className={inputCls}
-                value={doc.tag.occasion}
-                maxLength={120}
-                onChange={(e) => setTag({ occasion: e.target.value })}
-                placeholder="Our first year · 2024"
-              />
-            </Field>
-          </Section>
-
-          {/* Music */}
-          <Section title="Music (optional)">
-            <Field label="Track (loops while the album is open)">
+            <Field label="Music">
               <MusicPicker canUpload />
             </Field>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

@@ -53,11 +53,6 @@ const ScrapbookExperience = lazyExperience(
   () => import("@/features/scrapbook/components/scrapbook-experience"),
   "ScrapbookExperience",
 );
-const ChocolateBouquetExperience = lazyExperience(
-  () =>
-    import("@/features/chocolate-bouquet/components/chocolate-bouquet-experience"),
-  "ChocolateBouquetExperience",
-);
 const ConstellationExperience = lazyExperience(
   () => import("@/features/constellation/components/constellation-experience"),
   "ConstellationExperience",
@@ -108,10 +103,6 @@ const LudoExperience = lazyExperience(
   () => import("@/features/ludo/components/ludo-experience"),
   "LudoExperience",
 );
-const MemoryCityExperience = lazyExperience(
-  () => import("@/features/memory-city/components/memory-city-experience"),
-  "MemoryCityExperience",
-);
 const MemoryJarExperience = lazyExperience(
   () => import("@/features/memory-jar/components/memory-jar-experience"),
   "MemoryJarExperience",
@@ -157,10 +148,6 @@ const SpotifyPlaqueExperience = lazyExperience(
   () =>
     import("@/features/spotify-plaque/components/spotify-plaque-experience"),
   "SpotifyPlaqueExperience",
-);
-const StringFrameExperience = lazyExperience(
-  () => import("@/features/string-frame/components/string-frame-experience"),
-  "StringFrameExperience",
 );
 const ThisOrThatExperience = lazyExperience(
   () => import("@/features/this-or-that/components/this-or-that-experience"),
@@ -300,20 +287,6 @@ function SpotifyPlaqueEmbed() {
   );
 }
 
-function StringFrameEmbed() {
-  const variant = useEmbedVariant();
-  return (
-    <Scaled scale={0.72}>
-      <StringFrameExperience
-        className={
-          variant === "public-demo" ? "h-full min-h-0" : "h-full min-h-0 py-6"
-        }
-        playMusic={variant === "public-demo"}
-      />
-    </Scaled>
-  );
-}
-
 function TimelessTreasureEmbed() {
   const variant = useEmbedVariant();
   return (
@@ -358,26 +331,10 @@ function DateAskEmbed() {
   );
 }
 
-function MemoryCityEmbed() {
-  return (
-    <Fill>
-      <MemoryCityExperience preview />
-    </Fill>
-  );
-}
-
 function ConstellationEmbed() {
   return (
     <Fill>
       <ConstellationExperience preview />
-    </Fill>
-  );
-}
-
-function ChocolateBouquetEmbed() {
-  return (
-    <Fill>
-      <ChocolateBouquetExperience preview />
     </Fill>
   );
 }
@@ -591,15 +548,12 @@ const embeds: Record<string, ComponentType> = {
   "our-places": OurPlacesEmbed,
   "relationship-calendar": RelationshipCalendarEmbed,
   "memory-jar": MemoryJarEmbed,
-  "memory-city": MemoryCityEmbed,
   constellation: ConstellationEmbed,
-  "chocolate-bouquet": ChocolateBouquetEmbed,
   "memory-lantern": MemoryLanternEmbed,
   countdown: CountdownEmbed,
   "time-capsule": TimeCapsuleEmbed,
   "twenty-four-reasons": ReasonsEmbed,
   "spotify-plaque": SpotifyPlaqueEmbed,
-  "string-frame": StringFrameEmbed,
   "timeless-treasure": TimelessTreasureEmbed,
   ludo: LudoEmbed,
   "whack-a-mole": WhackAMoleEmbed,

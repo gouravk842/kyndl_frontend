@@ -5,6 +5,7 @@ import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { SignInLink } from "@/components/auth/sign-in-link";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import {
   type GeoResult,
   LocationSearch,
@@ -182,6 +183,11 @@ export function PlaceFormModal({
 
         {/* Body */}
         <div className="space-y-4 overflow-y-auto px-5 py-5">
+          <p className="text-xs text-[#92786c]">
+            Search and pick a location, then add a short note. Everything else
+            is optional.
+          </p>
+
           <LocationSearch
             key={place?.id ?? "new-place"}
             inputId="place-location"
@@ -191,79 +197,12 @@ export function PlaceFormModal({
             onPick={onPickLocation}
           />
 
-          <PhotoPicker
-            canUpload={canUpload}
-            photo={photo}
-            onSet={setLocalPhoto}
-          />
-
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Name">
-              <input
-                className={inputCls}
-                value={form.name}
-                onChange={(e) => patch({ name: e.target.value })}
-                placeholder="The Leela Café"
-              />
-            </Field>
-            <Field label="Date">
-              <input
-                className={inputCls}
-                value={form.date}
-                onChange={(e) => patch({ date: e.target.value })}
-                placeholder="October 2022"
-              />
-            </Field>
-            <Field label="City">
-              <input
-                className={inputCls}
-                value={form.city}
-                onChange={(e) => patch({ city: e.target.value })}
-              />
-            </Field>
-            <Field label="Country">
-              <input
-                className={inputCls}
-                value={form.country}
-                onChange={(e) => patch({ country: e.target.value })}
-              />
-            </Field>
-            <Field label="Category">
-              <select
-                className={inputCls}
-                value={form.category}
-                onChange={(e) =>
-                  patch({ category: e.target.value as PlaceCategory })
-                }
-              >
-                {CATEGORY_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label="Mood">
-              <select
-                className={inputCls}
-                value={form.mood}
-                onChange={(e) => patch({ mood: e.target.value as PlaceMood })}
-              >
-                {MOOD_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
-
-          <Field label="Headline">
+          <Field label="Name">
             <input
               className={inputCls}
-              value={form.title}
-              onChange={(e) => patch({ title: e.target.value })}
-              placeholder="Where it all began"
+              value={form.name}
+              onChange={(e) => patch({ name: e.target.value })}
+              placeholder="The Leela Café"
             />
           </Field>
           <Field label="Message">
@@ -274,6 +213,75 @@ export function PlaceFormModal({
               placeholder="Write it like a letter to them…"
             />
           </Field>
+
+          <PhotoPicker
+            canUpload={canUpload}
+            photo={photo}
+            onSet={setLocalPhoto}
+          />
+
+          <MoreOptions label="Date, mood & details">
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Date">
+                <input
+                  className={inputCls}
+                  value={form.date}
+                  onChange={(e) => patch({ date: e.target.value })}
+                  placeholder="October 2022"
+                />
+              </Field>
+              <Field label="Headline">
+                <input
+                  className={inputCls}
+                  value={form.title}
+                  onChange={(e) => patch({ title: e.target.value })}
+                  placeholder="Where it all began"
+                />
+              </Field>
+              <Field label="City">
+                <input
+                  className={inputCls}
+                  value={form.city}
+                  onChange={(e) => patch({ city: e.target.value })}
+                />
+              </Field>
+              <Field label="Country">
+                <input
+                  className={inputCls}
+                  value={form.country}
+                  onChange={(e) => patch({ country: e.target.value })}
+                />
+              </Field>
+              <Field label="Category">
+                <select
+                  className={inputCls}
+                  value={form.category}
+                  onChange={(e) =>
+                    patch({ category: e.target.value as PlaceCategory })
+                  }
+                >
+                  {CATEGORY_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Mood (pin colour)">
+                <select
+                  className={inputCls}
+                  value={form.mood}
+                  onChange={(e) => patch({ mood: e.target.value as PlaceMood })}
+                >
+                  {MOOD_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+          </MoreOptions>
         </div>
 
         {/* Footer */}

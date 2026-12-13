@@ -12,6 +12,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { DesireMatcherSync } from "@/hooks/use-desire-matcher-sync";
 
 import {
@@ -66,8 +67,13 @@ export function BuilderPanel({
               <Sparkles className="size-3.5" /> View your matches
             </Link>
           )}
-          <Section title="The matcher">
-            <Field label="Their name (who you're sending it to)">
+          <p className="-mt-2 text-xs text-white/45">
+            They answer the same list privately. You both only see mutual yes /
+            maybe. About 5+ items feels complete.
+          </p>
+
+          <Section title="Who it's for">
+            <Field label="Their name">
               <input
                 className={inputCls}
                 value={doc.recipientName}
@@ -75,28 +81,12 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
-            <Field label="Your name (shown to them)">
+            <Field label="Your name">
               <input
                 className={inputCls}
                 value={doc.ownerName}
                 onChange={(e) => setMeta({ ownerName: e.target.value })}
                 placeholder="me"
-              />
-            </Field>
-            <Field label="Title">
-              <input
-                className={inputCls}
-                value={doc.title}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="What are we both into?"
-              />
-            </Field>
-            <Field label="Intro message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown before they start answering…"
               />
             </Field>
           </Section>
@@ -123,9 +113,15 @@ export function BuilderPanel({
             }
           >
             <p className="-mt-1 mb-2 text-xs text-white/40">
-              Set <span className="text-white/70">your own</span> answer on each
-              — only the ones you both say yes (or maybe) to are revealed.
+              Set <span className="text-white/70">your</span> answer on each —
+              only mutual yes / maybe are revealed.
             </p>
+            {items.length > 0 && items.length < 5 ? (
+              <p className="mb-2 text-xs text-[#ff8fae]/90">
+                Tip: {5 - items.length} more item
+                {5 - items.length === 1 ? "" : "s"} makes a fuller match.
+              </p>
+            ) : null}
             <ul className="space-y-1.5">
               {items.map((it, i) => (
                 <li key={it.id}>
@@ -144,13 +140,32 @@ export function BuilderPanel({
               ))}
               {items.length === 0 && (
                 <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
-                  No items yet — tap{" "}
-                  <span className="font-semibold text-[#ff8fae]">Add item</span>{" "}
-                  to add the first thing.
+                  Pull from the bank or tap{" "}
+                  <span className="font-semibold text-[#ff8fae]">Add item</span>
+                  .
                 </li>
               )}
             </ul>
           </Section>
+
+          <MoreOptions tone="night" label="Title & intro">
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={doc.title}
+                onChange={(e) => setMeta({ title: e.target.value })}
+                placeholder="What are we both into?"
+              />
+            </Field>
+            <Field label="Intro message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown before they start answering…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

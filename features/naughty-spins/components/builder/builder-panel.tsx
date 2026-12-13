@@ -7,6 +7,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { NaughtySpinsSync } from "@/hooks/use-naughty-spins-sync";
 
 import type { SpinCategory } from "../../config";
@@ -50,77 +51,83 @@ export function BuilderPanel({
             </button>
           )}
 
-          {/* Wheel settings */}
-          <Section title="The wheel">
-          <Field label="For (recipient)">
-            <input
-              className={inputCls}
-              value={doc.recipientName}
-              onChange={(e) => setMeta({ recipientName: e.target.value })}
-              placeholder="you"
-            />
-          </Field>
-          <Field label="Wheel title">
-            <input
-              className={inputCls}
-              value={doc.wheelTitle}
-              onChange={(e) => setMeta({ wheelTitle: e.target.value })}
-              placeholder="Naughty Spins"
-            />
-          </Field>
-          <Field label="Cover message">
-            <textarea
-              className={`${inputCls} min-h-[80px] resize-y`}
-              value={doc.intro}
-              onChange={(e) => setMeta({ intro: e.target.value })}
-              placeholder="Shown on the cover, before the first spin…"
-            />
-          </Field>
-        </Section>
+          <p className="-mt-2 text-xs text-white/45">
+            They spin the wheel and land on a category. Needs at least two
+            wedges to play.
+          </p>
 
-        {/* Categories list */}
-        <Section
-          title={`Categories (${categories.length})`}
-          action={
-            <button
-              type="button"
-              onClick={() => setForm({ category: null })}
-              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#c81d4e] px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.04]"
-            >
-              <Plus className="size-3.5" /> Add category
-            </button>
-          }
-        >
-          <ul className="space-y-1.5">
-            {categories.map((c, i) => (
-              <li key={c.id}>
-                <CategoryRow
-                  category={c}
-                  isFirst={i === 0}
-                  isLast={i === categories.length - 1}
-                  onEdit={() => setForm({ category: c })}
-                  onUp={() => moveCategory(c.id, -1)}
-                  onDown={() => moveCategory(c.id, 1)}
-                  onRemove={() => removeCategory(c.id)}
-                />
-              </li>
-            ))}
-            {categories.length === 0 && (
-              <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
-                No categories yet — tap{" "}
-                <span className="font-semibold text-[#ff8fae]">
-                  Add category
-                </span>{" "}
-                to build your first wedge.
-              </li>
+          <Section title="Who it's for">
+            <Field label="For (recipient)">
+              <input
+                className={inputCls}
+                value={doc.recipientName}
+                onChange={(e) => setMeta({ recipientName: e.target.value })}
+                placeholder="you"
+              />
+            </Field>
+          </Section>
+
+          <Section
+            title={`Categories (${categories.length})`}
+            action={
+              <button
+                type="button"
+                onClick={() => setForm({ category: null })}
+                className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#c81d4e] px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.04]"
+              >
+                <Plus className="size-3.5" /> Add category
+              </button>
+            }
+          >
+            <ul className="space-y-1.5">
+              {categories.map((c, i) => (
+                <li key={c.id}>
+                  <CategoryRow
+                    category={c}
+                    isFirst={i === 0}
+                    isLast={i === categories.length - 1}
+                    onEdit={() => setForm({ category: c })}
+                    onUp={() => moveCategory(c.id, -1)}
+                    onDown={() => moveCategory(c.id, 1)}
+                    onRemove={() => removeCategory(c.id)}
+                  />
+                </li>
+              ))}
+              {categories.length === 0 && (
+                <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
+                  Tap{" "}
+                  <span className="font-semibold text-[#ff8fae]">
+                    Add category
+                  </span>{" "}
+                  to build your first wedge.
+                </li>
+              )}
+            </ul>
+            {categories.length === 1 && (
+              <p className="text-xs text-[#ffb38a]">
+                Add at least one more — a wheel needs two wedges to spin.
+              </p>
             )}
-          </ul>
-          {categories.length === 1 && (
-            <p className="text-xs text-[#ffb38a]">
-              Add at least one more — a wheel needs two wedges to spin.
-            </p>
-          )}
-        </Section>
+          </Section>
+
+          <MoreOptions tone="night" label="Wheel title & cover">
+            <Field label="Wheel title">
+              <input
+                className={inputCls}
+                value={doc.wheelTitle}
+                onChange={(e) => setMeta({ wheelTitle: e.target.value })}
+                placeholder="Naughty Spins"
+              />
+            </Field>
+            <Field label="Cover message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown on the cover, before the first spin…"
+              />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },
@@ -170,7 +177,11 @@ function CategoryRow({
         style={{ background: category.color }}
         aria-hidden
       />
-      <button type="button" onClick={onEdit} className="min-w-0 flex-1 text-left">
+      <button
+        type="button"
+        onClick={onEdit}
+        className="min-w-0 flex-1 text-left"
+      >
         <span className="block truncate text-sm font-medium text-white/90">
           {category.label || "Untitled category"}
         </span>

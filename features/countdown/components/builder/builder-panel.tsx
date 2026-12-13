@@ -23,6 +23,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { CountdownSync } from "@/hooks/use-countdown-sync";
 import { fileService } from "@/services/files/file.service";
 
@@ -74,8 +75,20 @@ export function BuilderPanel({
               <Eye className="size-3.5" /> Preview
             </button>
           )}
-          {/* The moment */}
-          <Section title="The moment">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Set when it lands and what they read at zero — that&apos;s enough to
+            send.
+          </p>
+
+          <Section title="When it lands">
+            <Field label="For (recipient)">
+              <input
+                className={inputCls}
+                value={doc.recipientName}
+                onChange={(e) => setMeta({ recipientName: e.target.value })}
+                placeholder="my love"
+              />
+            </Field>
             <Field label="Headline">
               <input
                 className={inputCls}
@@ -84,13 +97,44 @@ export function BuilderPanel({
                 placeholder="Until we're together again"
               />
             </Field>
-            <Field label="For (recipient)">
+            <Field label="When it lands">
+              <input
+                type="datetime-local"
+                className={inputCls}
+                value={isoToInput(doc.targetDate)}
+                onChange={(e) => setMeta({ targetDate: e.target.value })}
+              />
+            </Field>
+          </Section>
+
+          <Section title="The surprise at zero">
+            <Field label="Reveal message">
+              <textarea
+                className={`${inputCls} min-h-[100px] resize-y`}
+                value={doc.reveal.message}
+                onChange={(e) => setReveal({ message: e.target.value })}
+                placeholder="The note they read the moment the clock hits zero…"
+              />
+            </Field>
+            <Field label="Reveal headline">
               <input
                 className={inputCls}
-                value={doc.recipientName}
-                onChange={(e) => setMeta({ recipientName: e.target.value })}
-                placeholder="my love"
+                value={doc.reveal.headline}
+                onChange={(e) => setReveal({ headline: e.target.value })}
+                placeholder="It's finally here."
               />
+            </Field>
+          </Section>
+
+          <MoreOptions
+            label="Photo, music & look"
+            hint="Optional reveal media, theme, and wait copy"
+          >
+            <Field label="Reveal photo">
+              <RevealImagePicker canUpload />
+            </Field>
+            <Field label="Reveal music">
+              <MusicPicker canUpload />
             </Field>
             <Field label="Caption (above the headline)">
               <input
@@ -100,12 +144,14 @@ export function BuilderPanel({
                 placeholder="counting down to"
               />
             </Field>
-            <Field label="When it lands">
-              <input
-                type="datetime-local"
-                className={inputCls}
-                value={isoToInput(doc.targetDate)}
-                onChange={(e) => setMeta({ targetDate: e.target.value })}
+            <Field label="While they wait">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.anticipationMessage}
+                onChange={(e) =>
+                  setMeta({ anticipationMessage: e.target.value })
+                }
+                placeholder="Shown beneath the clock while it counts down…"
               />
             </Field>
             <Field label="Theme">
@@ -133,52 +179,14 @@ export function BuilderPanel({
                 })}
               </div>
             </Field>
-          </Section>
+          </MoreOptions>
 
-          {/* While they wait */}
-          <Section title="While they wait">
-            <Field label="Anticipation message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.anticipationMessage}
-                onChange={(e) =>
-                  setMeta({ anticipationMessage: e.target.value })
-                }
-                placeholder="Shown beneath the clock while it counts down…"
-              />
-            </Field>
-          </Section>
-
-          {/* The surprise */}
-          <Section title="The surprise at zero">
-            <Field label="Reveal headline">
-              <input
-                className={inputCls}
-                value={doc.reveal.headline}
-                onChange={(e) => setReveal({ headline: e.target.value })}
-                placeholder="It's finally here."
-              />
-            </Field>
-            <Field label="Reveal message">
-              <textarea
-                className={`${inputCls} min-h-[100px] resize-y`}
-                value={doc.reveal.message}
-                onChange={(e) => setReveal({ message: e.target.value })}
-                placeholder="The note they read the moment the clock hits zero…"
-              />
-            </Field>
-            <Field label="Reveal photo">
-              <RevealImagePicker canUpload />
-            </Field>
-            <Field label="Reveal music">
-              <MusicPicker canUpload />
-            </Field>
-          </Section>
-
-          {/* Waiting notes */}
-          <Section
-            title={`Notes while waiting (${notes.length})`}
-            action={
+          <MoreOptions
+            label={`Notes while waiting${notes.length ? ` (${notes.length})` : ""}`}
+            hint="Optional little notes they can open before zero"
+            defaultOpen={notes.length > 0}
+          >
+            <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setForm({ note: null })}
@@ -186,8 +194,7 @@ export function BuilderPanel({
               >
                 <Plus className="size-3.5" /> Add note
               </button>
-            }
-          >
+            </div>
             <ul className="space-y-1.5">
               {notes.map((n, i) => (
                 <li key={n.id}>
@@ -204,11 +211,11 @@ export function BuilderPanel({
               ))}
               {notes.length === 0 && (
                 <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-6 text-center text-sm text-[#92786c]">
-                  Optional — little notes they can open while the clock runs.
+                  None yet — add one if you want.
                 </li>
               )}
             </ul>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

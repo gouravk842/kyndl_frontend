@@ -18,6 +18,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { MemoryJarSync } from "@/hooks/use-memory-jar-sync";
 import { fileService } from "@/services/files/file.service";
 
@@ -61,7 +62,11 @@ export function BuilderPanel({
             </button>
           )}
 
-          {/* Jar settings */}
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Fold notes into the jar — opening/closing lines and music are
+            optional.
+          </p>
+
           <Section title="The jar">
             <Field label="For (recipient)">
               <input
@@ -79,28 +84,8 @@ export function BuilderPanel({
                 placeholder="open when you need me"
               />
             </Field>
-            <Field label="Opening message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.openingMessage}
-                onChange={(e) => setMeta({ openingMessage: e.target.value })}
-                placeholder="A welcome shown before any note is opened…"
-              />
-            </Field>
-            <Field label="Closing message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.closingMessage}
-                onChange={(e) => setMeta({ closingMessage: e.target.value })}
-                placeholder="The note shown once every slip has been opened…"
-              />
-            </Field>
-            <Field label="Background music">
-              <MusicPicker canUpload />
-            </Field>
           </Section>
 
-          {/* Notes list */}
           <Section
             title={`Notes (${notes.length})`}
             action={
@@ -130,13 +115,44 @@ export function BuilderPanel({
               ))}
               {notes.length === 0 && (
                 <li className="rounded-lg border border-dashed border-[#e3d2c5] px-3 py-8 text-center text-sm text-[#92786c]">
-                  No notes yet — tap{" "}
-                  <span className="font-semibold text-[#c75b39]">Add note</span>{" "}
+                  Start here — tap{" "}
+                  <button
+                    type="button"
+                    onClick={() => setForm({ note: null })}
+                    className="font-semibold text-[#c75b39] hover:underline"
+                  >
+                    Add note
+                  </button>{" "}
                   to fold your first slip into the jar.
                 </li>
               )}
             </ul>
           </Section>
+
+          <MoreOptions
+            label="Opening, closing & music"
+            hint="Welcome line, last note, and a background track"
+          >
+            <Field label="Opening message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.openingMessage}
+                onChange={(e) => setMeta({ openingMessage: e.target.value })}
+                placeholder="A welcome shown before any note is opened…"
+              />
+            </Field>
+            <Field label="Closing message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.closingMessage}
+                onChange={(e) => setMeta({ closingMessage: e.target.value })}
+                placeholder="The note shown once every slip has been opened…"
+              />
+            </Field>
+            <Field label="Background music">
+              <MusicPicker canUpload />
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

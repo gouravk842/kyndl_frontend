@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { MemoryPagesSync } from "@/hooks/use-memory-pages-sync";
 import { fileService } from "@/services/files/file.service";
 
@@ -53,6 +54,20 @@ export function BuilderSidebar({
 
   const tabs: BuilderTab[] = [
     {
+      key: "memories",
+      label: "Memories",
+      badge: memoryCount > 0 ? memoryCount : undefined,
+      content: (
+        <div className="space-y-4">
+          <p className="text-xs text-[#92786c]">
+            Add photos and a few words — that&apos;s the album. Cover and look
+            are under the Look tab.
+          </p>
+          <MemoryList onAdd={onAdd} onEdit={onEdit} activeId={activeId} />
+        </div>
+      ),
+    },
+    {
       key: "look",
       label: "Look",
       content: (
@@ -60,24 +75,30 @@ export function BuilderSidebar({
           <Section title="Album details">
             <AlbumDetails />
           </Section>
-          <Section title="Cover">
-            <CoverSettings canUpload />
-          </Section>
-          <Section title="Surface">
-            <SurfaceSetting />
-          </Section>
+          <MoreOptions
+            label="Cover & surface"
+            hint="Cover photo, colour, and page texture"
+          >
+            <Section title="Cover">
+              <CoverSettings canUpload />
+            </Section>
+            <Section title="Surface">
+              <SurfaceSetting />
+            </Section>
+          </MoreOptions>
         </div>
       ),
     },
-    {
-      key: "memories",
-      label: "Memories",
-      badge: memoryCount > 0 ? memoryCount : undefined,
-      content: <MemoryList onAdd={onAdd} onEdit={onEdit} activeId={activeId} />,
-    },
   ];
 
-  return <BuilderShell title="Build your album" sync={sync} tabs={tabs} />;
+  return (
+    <BuilderShell
+      title="Build your album"
+      sync={sync}
+      tabs={tabs}
+      defaultTab="memories"
+    />
+  );
 }
 
 // ── Labelled sub-section (used to group the Look tab) ────────────────

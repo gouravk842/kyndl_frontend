@@ -11,6 +11,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { MirrorMatchSync } from "@/hooks/use-mirror-match-sync";
 
 import {
@@ -67,8 +68,13 @@ export function BuilderPanel({
               <Sparkles className="size-3.5" /> View your mirror
             </Link>
           )}
-          <Section title="The mirror">
-            <Field label="Their name (who you're sending it to)">
+          <p className="-mt-2 text-xs text-white/45">
+            They answer the same prompts. You both only see where you match.
+            About 5+ prompts feels good.
+          </p>
+
+          <Section title="Who it's for">
+            <Field label="Their name">
               <input
                 className={inputCls}
                 value={doc.recipientName}
@@ -76,7 +82,7 @@ export function BuilderPanel({
                 placeholder="you"
               />
             </Field>
-            <Field label="Your name (shown to them)">
+            <Field label="Your name">
               <input
                 className={inputCls}
                 value={doc.ownerName}
@@ -84,57 +90,19 @@ export function BuilderPanel({
                 placeholder="me"
               />
             </Field>
-            <Field label="Title">
-              <input
-                className={inputCls}
-                value={doc.title}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="Do we see us the same way?"
-              />
-            </Field>
-            <Field label="Intro message">
-              <textarea
-                className={`${inputCls} min-h-[80px] resize-y`}
-                value={doc.intro}
-                onChange={(e) => setMeta({ intro: e.target.value })}
-                placeholder="Shown before they start answering…"
-              />
-            </Field>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-white/70">
-                <input
-                  type="checkbox"
-                  checked={girlfriendDay}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      applyPack("girlfriend-day");
-                    } else {
-                      setMeta({ occasion: "none" });
-                    }
-                  }}
-                  className="size-4 rounded border-white/20 accent-[#D4A373]"
-                />
-                Girlfriend Day
-              </label>
-              <button
-                type="button"
-                onClick={() => applyPack(doc.occasion)}
-                className="rounded-full border border-[#D4A373]/40 px-3 py-1.5 text-xs font-semibold text-[#D4A373] transition-colors hover:bg-[#D4A373]/15"
-              >
-                Load starter pack
-              </button>
-            </div>
-            {girlfriendDay && (
-              <p className="text-[0.7rem] text-white/40">
-                Opens for Girlfriend Day · Aug 1 — seal shows on the reveal.
-              </p>
-            )}
           </Section>
 
           <Section
             title={`Prompts (${items.length})`}
             action={
               <span className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => applyPack(doc.occasion)}
+                  className="rounded-full border border-[#D4A373]/40 px-3 py-1.5 text-xs font-semibold text-[#D4A373] transition-colors hover:bg-[#D4A373]/15"
+                >
+                  Starter pack
+                </button>
                 <button
                   type="button"
                   onClick={() => setBankOpen(true)}
@@ -147,15 +115,21 @@ export function BuilderPanel({
                   onClick={() => setForm({ item: null })}
                   className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#D4A373] to-[#B11226] px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.04]"
                 >
-                  <Plus className="size-3.5" /> Add prompt
+                  <Plus className="size-3.5" /> Add
                 </button>
               </span>
             }
           >
             <p className="-mt-1 mb-2 text-xs text-white/40">
-              Set <span className="text-white/70">your own</span> answer on each
-              — only overlaps (that’s us / kinda) are revealed.
+              Set <span className="text-white/70">your</span> answer on each —
+              only overlaps are revealed to both of you.
             </p>
+            {items.length > 0 && items.length < 5 ? (
+              <p className="mb-2 text-xs text-[#D4A373]/90">
+                Tip: {5 - items.length} more prompt
+                {5 - items.length === 1 ? "" : "s"} makes a fuller mirror.
+              </p>
+            ) : null}
             <ul className="space-y-1.5">
               {items.map((it, i) => (
                 <li key={it.id}>
@@ -174,15 +148,58 @@ export function BuilderPanel({
               ))}
               {items.length === 0 && (
                 <li className="rounded-lg border border-dashed border-white/12 px-3 py-8 text-center text-sm text-white/40">
-                  No prompts yet — load a starter pack or tap{" "}
-                  <span className="font-semibold text-[#D4A373]">
-                    Add prompt
-                  </span>
-                  .
+                  Load a{" "}
+                  <button
+                    type="button"
+                    onClick={() => applyPack(doc.occasion)}
+                    className="font-semibold text-[#D4A373] hover:underline"
+                  >
+                    starter pack
+                  </button>{" "}
+                  or tap Add.
                 </li>
               )}
             </ul>
           </Section>
+
+          <MoreOptions tone="night" label="Title, intro & Girlfriend Day">
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={doc.title}
+                onChange={(e) => setMeta({ title: e.target.value })}
+                placeholder="Do we see us the same way?"
+              />
+            </Field>
+            <Field label="Intro message">
+              <textarea
+                className={`${inputCls} min-h-[80px] resize-y`}
+                value={doc.intro}
+                onChange={(e) => setMeta({ intro: e.target.value })}
+                placeholder="Shown before they start answering…"
+              />
+            </Field>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-white/70">
+              <input
+                type="checkbox"
+                checked={girlfriendDay}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    applyPack("girlfriend-day");
+                  } else {
+                    setMeta({ occasion: "none" });
+                  }
+                }}
+                className="size-4 rounded border-white/20 accent-[#D4A373]"
+              />
+              Girlfriend Day
+            </label>
+            {girlfriendDay && (
+              <p className="text-[0.7rem] text-white/40">
+                Opens for Girlfriend Day · Aug 1 — seal shows on the reveal.
+              </p>
+            )}
+          </MoreOptions>
         </div>
       ),
     },

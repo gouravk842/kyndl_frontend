@@ -7,6 +7,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import type { OurPlacesSync } from "@/hooks/use-our-places-sync";
 
 import { MOOD_COLORS } from "../../config";
@@ -44,46 +45,11 @@ export function BuilderPanel({
       label: "Map",
       content: (
         <div className="space-y-7">
-          {/* Map settings */}
-          <Section title="The map">
-            <Field label="Title">
-              <input
-                className={inputCls}
-                value={map.title}
-                onChange={(e) => setMap({ title: e.target.value })}
-                placeholder="Our Places"
-              />
-            </Field>
-            <Field label="Subtitle">
-              <input
-                className={inputCls}
-                value={map.subtitle}
-                onChange={(e) => setMap({ subtitle: e.target.value })}
-                placeholder="every place that is part of us"
-              />
-            </Field>
-            <Field label="Base map">
-              <div className="flex gap-2">
-                {TILE_OPTIONS.map((t) => (
-                  <button
-                    key={t.value}
-                    type="button"
-                    onClick={() => setTileStyle(t.value)}
-                    className={[
-                      "flex-1 rounded-lg border px-3 py-2 text-sm transition-colors",
-                      map.tileStyle === t.value
-                        ? "border-[#ff7a59] bg-[#fbeee6] text-[#c75b39]"
-                        : "border-[#f2dace] bg-white text-[#7a6258] hover:border-[#ff7a59]/50",
-                    ].join(" ")}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </Field>
-          </Section>
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Search a real place, add a short note — pin colours and map style
+            are optional.
+          </p>
 
-          {/* Places list */}
           <Section
             title={`Places (${places.length})`}
             action={
@@ -121,6 +87,47 @@ export function BuilderPanel({
               )}
             </ul>
           </Section>
+
+          <MoreOptions
+            label="Map title & look"
+            hint="Title, subtitle, base map"
+          >
+            <Field label="Title">
+              <input
+                className={inputCls}
+                value={map.title}
+                onChange={(e) => setMap({ title: e.target.value })}
+                placeholder="Our Places"
+              />
+            </Field>
+            <Field label="Subtitle">
+              <input
+                className={inputCls}
+                value={map.subtitle}
+                onChange={(e) => setMap({ subtitle: e.target.value })}
+                placeholder="every place that is part of us"
+              />
+            </Field>
+            <Field label="Base map">
+              <div className="flex gap-2">
+                {TILE_OPTIONS.map((t) => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    onClick={() => setTileStyle(t.value)}
+                    className={[
+                      "flex-1 rounded-lg border px-3 py-2 text-sm transition-colors",
+                      map.tileStyle === t.value
+                        ? "border-[#ff7a59] bg-[#fbeee6] text-[#c75b39]"
+                        : "border-[#f2dace] bg-white text-[#7a6258] hover:border-[#ff7a59]/50",
+                    ].join(" ")}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </Field>
+          </MoreOptions>
         </div>
       ),
     },

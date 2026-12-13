@@ -9,6 +9,7 @@ import {
   BuilderShell,
   type BuilderTab,
 } from "@/features/dashboard/components/builder-shell";
+import { MoreOptions } from "@/features/dashboard/components/more-options";
 import { THEME_ORDER, THEMES } from "@/features/spotify-plaque/config";
 import type { PlaqueSync } from "@/hooks/use-spotify-plaque-sync";
 import { fileService } from "@/services/files/file.service";
@@ -33,8 +34,64 @@ export function BuilderPanel({
       label: "Plaque",
       content: (
         <div className="space-y-7">
-          {/* The plaque */}
-          <Section title="The plaque">
+          <p className="-mt-2 text-xs text-[#92786c]">
+            Photos + song + sealed note — that&apos;s the plaque.
+          </p>
+
+          <Section title={`Photos (${doc.photos.length})`}>
+            <PhotosPicker canUpload />
+          </Section>
+
+          <Section title="The song">
+            <Field label="Song title">
+              <input
+                className={inputCls}
+                value={doc.songLabel}
+                onChange={(e) => setMeta({ songLabel: e.target.value })}
+                placeholder="Tum Se Hi"
+              />
+            </Field>
+            <Field label="Artist">
+              <input
+                className={inputCls}
+                value={doc.artist}
+                onChange={(e) => setMeta({ artist: e.target.value })}
+                placeholder="Mohit Chauhan"
+              />
+            </Field>
+            <Field label="Track (plays when they press play)">
+              <MusicPicker canUpload />
+            </Field>
+          </Section>
+
+          <Section title="The sealed note">
+            <p className="-mt-1 text-xs text-[#92786c]">
+              Tied with a ribbon beside the plaque. They untie it to read this.
+            </p>
+            <Field label="Message">
+              <textarea
+                className={`${inputCls} min-h-[120px] resize-y`}
+                value={doc.hidden.body}
+                onChange={(e) => setHidden({ body: e.target.value })}
+                placeholder="The note they read when they untie the ribbon…"
+              />
+            </Field>
+            <MoreOptions label="Note heading">
+              <Field label="Message heading">
+                <input
+                  className={inputCls}
+                  value={doc.hidden.heading}
+                  onChange={(e) => setHidden({ heading: e.target.value })}
+                  placeholder="Happy Anniversary"
+                />
+              </Field>
+            </MoreOptions>
+          </Section>
+
+          <MoreOptions
+            label="Caption & look"
+            hint="Line under the photo, date, theme"
+          >
             <Field label="Message (under the photo)">
               <input
                 className={inputCls}
@@ -43,7 +100,7 @@ export function BuilderPanel({
                 placeholder="Happy birthday"
               />
             </Field>
-            <Field label="Date / occasion (optional)">
+            <Field label="Date / occasion">
               <input
                 className={inputCls}
                 value={doc.date}
@@ -76,59 +133,7 @@ export function BuilderPanel({
                 })}
               </div>
             </Field>
-          </Section>
-
-          {/* Photos */}
-          <Section title={`Photos (${doc.photos.length})`}>
-            <PhotosPicker canUpload />
-          </Section>
-
-          {/* The song */}
-          <Section title="The song">
-            <Field label="Song title">
-              <input
-                className={inputCls}
-                value={doc.songLabel}
-                onChange={(e) => setMeta({ songLabel: e.target.value })}
-                placeholder="Tum Se Hi"
-              />
-            </Field>
-            <Field label="Artist">
-              <input
-                className={inputCls}
-                value={doc.artist}
-                onChange={(e) => setMeta({ artist: e.target.value })}
-                placeholder="Mohit Chauhan"
-              />
-            </Field>
-            <Field label="Track (plays when they press play)">
-              <MusicPicker canUpload />
-            </Field>
-          </Section>
-
-          {/* The hidden letter */}
-          <Section title="The sealed note">
-            <p className="-mt-1 text-xs text-[#92786c]">
-              Tied with a ribbon on the glass whisper beside the plaque. They
-              untie it to read this.
-            </p>
-            <Field label="Message heading">
-              <input
-                className={inputCls}
-                value={doc.hidden.heading}
-                onChange={(e) => setHidden({ heading: e.target.value })}
-                placeholder="Happy Anniversary"
-              />
-            </Field>
-            <Field label="Message">
-              <textarea
-                className={`${inputCls} min-h-[120px] resize-y`}
-                value={doc.hidden.body}
-                onChange={(e) => setHidden({ body: e.target.value })}
-                placeholder="The note they read when they untie the ribbon…"
-              />
-            </Field>
-          </Section>
+          </MoreOptions>
         </div>
       ),
     },

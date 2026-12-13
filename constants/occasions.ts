@@ -58,12 +58,12 @@ export const OCCASIONS: Occasion[] = [
     ink: "#9A4A12",
     gifts: [
       {
-        slug: "string-frame",
-        line: "Their name in big letters, photos on a string, and a gift box with a hidden message.",
-      },
-      {
         slug: "twenty-four-reasons",
         line: "A sealed note for every hour of their day.",
+      },
+      {
+        slug: "timeless-treasure",
+        line: "A keepsake box that opens to a film reel of their photos.",
       },
       {
         slug: "memory-lantern",
@@ -82,8 +82,8 @@ export const OCCASIONS: Occasion[] = [
         line: "A jar of notes: every reason you're glad they were born.",
       },
       {
-        slug: "chocolate-bouquet",
-        line: "A bouquet of chocolates, with a memory inside every wrapper.",
+        slug: "spotify-plaque",
+        line: "Their song on a plaque, with a sealed birthday note beside it.",
       },
     ],
   },
@@ -198,12 +198,12 @@ export const OCCASIONS: Occasion[] = [
         line: "Fill a jar with every reason you're sorry.",
       },
       {
-        slug: "chocolate-bouquet",
-        line: "Chocolates to unwrap, with a sweet word inside each.",
-      },
-      {
         slug: "date-ask",
         line: "Ask for a do-over date. Their yes comes straight back to you.",
+      },
+      {
+        slug: "spotify-plaque",
+        line: "Your song, with a sealed note that says it better than a text.",
       },
     ],
   },
@@ -216,8 +216,8 @@ export const OCCASIONS: Occasion[] = [
     ink: "#A33D12",
     gifts: [
       {
-        slug: "chocolate-bouquet",
-        line: "A bouquet of chocolates with a happy memory in each.",
+        slug: "memory-jar",
+        line: "A jar of little notes for a rough day.",
       },
       {
         slug: "this-or-that",
@@ -258,8 +258,8 @@ export const OCCASIONS: Occasion[] = [
         line: "A little box of photos that develop frame by frame.",
       },
       {
-        slug: "memory-city",
-        line: "A tiny 3D city built from your memories.",
+        slug: "constellation",
+        line: "A night sky where every star is a moment you shared.",
       },
       {
         slug: "flames",

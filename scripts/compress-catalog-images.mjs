@@ -26,7 +26,6 @@ const TARGETS = [
   "memory_jar.png",
   "memories.png",
   "scrapbook.png",
-  "memory_city.png",
   "24_reason.png",
   "big_question.png",
   "ludo.png",
