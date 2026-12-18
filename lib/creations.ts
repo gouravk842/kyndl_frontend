@@ -20,6 +20,7 @@ const BUILDABLE_TYPES = [
   "memory-pages",
   "constellation",
   "memory-lantern",
+  "garden-letter",
   "ludo",
   "whack-a-mole",
   "flames",

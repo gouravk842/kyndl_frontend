@@ -85,6 +85,10 @@ export const OCCASIONS: Occasion[] = [
         slug: "spotify-plaque",
         line: "Their song on a plaque, with a sealed birthday note beside it.",
       },
+      {
+        slug: "garden-letter",
+        line: "A birthday letter that opens onto a living lily garden.",
+      },
     ],
   },
   {
@@ -114,6 +118,10 @@ export const OCCASIONS: Occasion[] = [
       {
         slug: "timeless-treasure",
         line: "A keepsake box that opens to a film reel of your photos.",
+      },
+      {
+        slug: "garden-letter",
+        line: "Your anniversary words, with a living garden on the reverse.",
       },
     ],
   },
@@ -145,6 +153,10 @@ export const OCCASIONS: Occasion[] = [
         slug: "mirror-match",
         line: "You both answer in private. Only the matches open.",
       },
+      {
+        slug: "garden-letter",
+        line: "Say it in a letter, then leave them a garden to walk into.",
+      },
     ],
   },
   {
@@ -174,6 +186,10 @@ export const OCCASIONS: Occasion[] = [
       {
         slug: "spotify-plaque",
         line: "The song that sounds like the two of you.",
+      },
+      {
+        slug: "garden-letter",
+        line: "A letter for when they're far — garden waiting on the other side.",
       },
     ],
   },
@@ -264,6 +280,10 @@ export const OCCASIONS: Occasion[] = [
       {
         slug: "flames",
         line: "The classic name game: friends, lovers, or chaos.",
+      },
+      {
+        slug: "garden-letter",
+        line: "An ordinary-day letter that opens onto a living garden.",
       },
     ],
   },

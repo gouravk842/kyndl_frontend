@@ -40,7 +40,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
     id: "play",
     label: "Play together",
     eyebrow: "For two — on the couch or across the world",
-    blurb: "Game night, reimagined for the two of you.",
+    blurb: "Play & share — games and silly shareables for the two of you.",
   },
 ];
 
@@ -53,6 +53,8 @@ export const SLUG_CATEGORY: Record<string, CategoryId> = {
   scrapbook: "keepsake",
   "memory-pages": "keepsake",
   constellation: "keepsake",
+  "memory-lantern": "keepsake",
+  "garden-letter": "keepsake",
   "memory-jar": "keepsake",
   "our-places": "keepsake",
   "spotify-plaque": "keepsake",
@@ -62,12 +64,12 @@ export const SLUG_CATEGORY: Record<string, CategoryId> = {
   // Big moments — paced, lived once
   proposal: "moment",
   "date-ask": "moment",
-  "mirror-match": "moment",
   countdown: "moment",
   "time-capsule": "moment",
-  // Play together
+  // Play together — games and silly shareables
   ludo: "play",
   "whack-a-mole": "play",
+  "mirror-match": "play",
   flames: "play",
   "love-calculator": "play",
   "folded-note": "play",

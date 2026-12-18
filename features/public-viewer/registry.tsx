@@ -11,6 +11,7 @@ import type { MatcherContent } from "@/features/desire-matcher/config";
 import type { DiceConfig } from "@/features/dice-of-desire/config";
 import type { FlamesConfig } from "@/features/flames/config";
 import type { FoldedNoteConfig } from "@/features/folded-note/config";
+import type { GardenLetterConfig } from "@/features/garden-letter/config";
 import type { LoveCalculatorConfig } from "@/features/love-calculator/config";
 import type { CouponBook } from "@/features/love-coupons/config";
 import type { LudoConfig } from "@/features/ludo/config";
@@ -107,6 +108,12 @@ const LoveCalculatorExperience = dynamic(() =>
 const FoldedNoteExperience = dynamic(() =>
   import("@/features/folded-note/components/folded-note-experience").then(
     (m) => m.FoldedNoteExperience,
+  ),
+);
+
+const GardenLetterExperience = dynamic(() =>
+  import("@/features/garden-letter/components/garden-letter-experience").then(
+    (m) => m.GardenLetterExperience,
   ),
 );
 
@@ -261,6 +268,9 @@ const PUBLIC_VIEWERS: Record<string, PublicRenderer> = {
   ),
   "folded-note": (content) => (
     <FoldedNoteExperience config={content as FoldedNoteConfig} />
+  ),
+  "garden-letter": (content) => (
+    <GardenLetterExperience config={content as GardenLetterConfig} />
   ),
   "this-or-that": (content) => (
     <ThisOrThatExperience config={content as ThisOrThatConfig} />

@@ -60,6 +60,11 @@ const BUILDERS: Record<string, ComponentType> = {
       (m) => ({ default: m.MemoryLanternBuilder }),
     ),
   ),
+  "garden-letter": lazyBuilder(() =>
+    import("@/features/garden-letter/components/builder/garden-letter-builder").then(
+      (m) => ({ default: m.GardenLetterBuilder }),
+    ),
+  ),
   ludo: lazyBuilder(() =>
     import("@/features/ludo/components/builder/ludo-builder").then((m) => ({
       default: m.LudoBuilder,

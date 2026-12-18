@@ -275,6 +275,59 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    slug: "garden-letter",
+    name: "Garden Letter",
+    eyebrow: "A letter that blooms",
+    tagline:
+      "A night garden and a letter. Choose the bloom, then the words they open.",
+    description:
+      "Moonlight, a glowing flower, and a scroll that opens on a word. Lily, rose, tulip, sunflower, painted, or peony — the notes turn inside, and the garden stays.",
+    icon: "Flower2",
+    status: "live",
+    liveHref: "/experiences/garden-letter",
+    inlineEmbed: true,
+    makeHref: "/garden-letter/build",
+    accent: "from-[#c75b39]/22 via-[#7a2e45]/10 to-transparent",
+    previewGradient:
+      "radial-gradient(ellipse 70% 60% at 50% 30%, #2a1810 0%, #120c0a 55%, #070504 100%)",
+    span: "wide",
+    highlights: [
+      {
+        icon: "ScrollText",
+        title: "A letter to open",
+        description: "Parchment, your words, a soft seal with their name.",
+      },
+      {
+        icon: "Flower2",
+        title: "Choose the bloom",
+        description:
+          "Lily, rose, tulip, sunflower, painted, or peony — the same night, a different flower.",
+      },
+      {
+        icon: "Heart",
+        title: "The garden stays",
+        description:
+          "The scroll opens once. The flower keeps glowing behind the words.",
+      },
+    ],
+    steps: [
+      {
+        title: "Write the letter",
+        description: "Title, body, and a sign-off in your voice.",
+      },
+      {
+        title: "Choose the bloom",
+        description:
+          "Lily, rose, tulip, sunflower, painted, or peony — then the paper, and a song if you want one.",
+      },
+      {
+        title: "Send the scroll",
+        description:
+          "They press the word, the scroll opens, and the flower stays with them.",
+      },
+    ],
+  },
+  {
     slug: "memory-jar",
     name: "Memory Jar",
     eyebrow: "A keepsake",

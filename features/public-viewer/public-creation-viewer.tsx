@@ -320,7 +320,11 @@ function PublicViewFrame({
 }
 
 /** Experiences that own the whole viewport rather than flowing as page content. */
-const FULLSCREEN_EXPERIENCES = new Set(["constellation", "memory-lantern"]);
+const FULLSCREEN_EXPERIENCES = new Set([
+  "constellation",
+  "memory-lantern",
+  "garden-letter",
+]);
 
 function Centered({ children }: { children: React.ReactNode }) {
   return (

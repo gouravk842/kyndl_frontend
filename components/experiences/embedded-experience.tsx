@@ -6,8 +6,14 @@ import {
   createContext,
   type ReactNode,
   useContext,
+  useState,
 } from "react";
 
+import {
+  FLOWERS,
+  GARDEN_LETTER_CONFIG,
+  type GardenFlower,
+} from "@/features/garden-letter/config";
 import {
   previewAlbum,
   previewAssets,
@@ -88,6 +94,10 @@ const FlamesExperience = lazyExperience(
 const FoldedNoteExperience = lazyExperience(
   () => import("@/features/folded-note/components/folded-note-experience"),
   "FoldedNoteExperience",
+);
+const GardenLetterExperience = lazyExperience(
+  () => import("@/features/garden-letter/components/garden-letter-experience"),
+  "GardenLetterExperience",
 );
 const LoveCalculatorExperience = lazyExperience(
   () =>
@@ -431,6 +441,61 @@ function FoldedNoteEmbed() {
   );
 }
 
+function GardenLetterEmbed() {
+  const variant = useEmbedVariant();
+  const [flower, setFlower] = useState<GardenFlower>("lily");
+  const showPicker = variant === "embed";
+
+  return (
+    <Fill>
+      <div className="relative h-full w-full overflow-hidden">
+        <GardenLetterExperience
+          config={{ ...GARDEN_LETTER_CONFIG, flower }}
+          previewOpen={false}
+          className="h-full"
+        />
+        {showPicker ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/65 via-black/30 to-transparent px-3 pb-10 pt-3">
+            <p className="pointer-events-none mb-2 text-center text-[11px] tracking-[0.18em] text-white/55 uppercase">
+              Try a bloom
+            </p>
+            <div
+              className="pointer-events-auto flex flex-wrap items-center justify-center gap-2"
+              role="group"
+              aria-label="Choose a flower"
+            >
+              {FLOWERS.map((item) => {
+                const selected = flower === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setFlower(item.key)}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-colors",
+                      selected
+                        ? "border-white/70 bg-white/20 text-white"
+                        : "border-white/20 bg-black/35 text-white/75 hover:border-white/45 hover:bg-black/50 hover:text-white",
+                    )}
+                  >
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ background: item.swatch }}
+                      aria-hidden
+                    />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </Fill>
+  );
+}
+
 function ThisOrThatEmbed() {
   return (
     <Scaled scale={0.72}>
@@ -550,6 +615,7 @@ const embeds: Record<string, ComponentType> = {
   "memory-jar": MemoryJarEmbed,
   constellation: ConstellationEmbed,
   "memory-lantern": MemoryLanternEmbed,
+  "garden-letter": GardenLetterEmbed,
   countdown: CountdownEmbed,
   "time-capsule": TimeCapsuleEmbed,
   "twenty-four-reasons": ReasonsEmbed,
